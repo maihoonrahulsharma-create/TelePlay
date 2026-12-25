@@ -1,0 +1,18 @@
+# Environment & personal Telegram session
+.env
+.env.*
+
+# Personal playlists & watch data
+library.json
+*.txt
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / Share copy build artifacts
+TelePlay_Shareable/
+.DS_Store
+Thumbs.db

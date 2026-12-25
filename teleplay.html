@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ebe8ff">
+<title>Rahul's Tele Play</title>
+<script>try{var t=localStorage.getItem('tele_theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   RAHUL'S TELE PLAY  -  Claymorphism "Study Desk" theme
+   ===================================================================== */
+:root{
+  --font-head:'Fredoka','Nunito',system-ui,sans-serif;
+  --font-body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --bg:#ebe8ff;
+  --bg-grad:radial-gradient(900px 520px at 6% -8%,#ffe6f2 0%,transparent 60%),radial-gradient(900px 560px at 100% 0%,#d9f1ff 0%,transparent 58%),radial-gradient(800px 600px at 55% 112%,#fff0d6 0%,transparent 60%),#ebe8ff;
+  --surface:#f0eeff; --surface-hi:#fbfaff; --surface-lo:#e2dffb;
+  --text:#2a2650; --muted:#6f6b9a;
+  --accent:#6d5efc;
+  --accent-grad:linear-gradient(145deg,#9d93ff,#6d5efc 55%,#5848ee);
+  --accent-glow:rgba(93,76,230,.40);
+  --ok:#0f9d74; --warn:#cf8200; --err:#e04552;
+  --sh-dark:rgba(139,128,196,.45); --sh-light:rgba(255,255,255,.95);
+  --in-hi:rgba(255,255,255,.85); --in-lo:rgba(150,140,210,.28);
+  --out:12px 14px 28px var(--sh-dark),-10px -10px 22px var(--sh-light);
+  --out-sm:7px 8px 16px var(--sh-dark),-6px -6px 14px var(--sh-light);
+  --in:inset 5px 5px 10px var(--in-hi),inset -6px -7px 14px var(--in-lo);
+  --press:inset 6px 6px 12px var(--sh-dark),inset -6px -6px 12px var(--sh-light);
+  --overlay:rgba(36,30,90,.42);
+}
+[data-theme="dark"]{
+  --bg:#14173a;
+  --bg-grad:radial-gradient(900px 520px at 6% -8%,#2d2362 0%,transparent 60%),radial-gradient(900px 560px at 100% 0%,#173b5c 0%,transparent 58%),radial-gradient(800px 600px at 55% 112%,#3a2a4f 0%,transparent 60%),#14173a;
+  --surface:#1f2350; --surface-hi:#2a2f66; --surface-lo:#171a41;
+  --text:#eef0ff; --muted:#a7acd9;
+  --accent:#8a7dff;
+  --accent-grad:linear-gradient(145deg,#a99fff,#7a6bff 55%,#5f4ff0);
+  --accent-glow:rgba(20,10,90,.6);
+  --ok:#3fe0a5; --warn:#ffc857; --err:#ff7b87;
+  --sh-dark:rgba(5,6,26,.75); --sh-light:rgba(86,94,176,.30);
+  --in-hi:rgba(140,150,240,.22); --in-lo:rgba(4,5,22,.55);
+  --overlay:rgba(6,7,30,.62);
+}
+
+/* ---- subject colours (pastel clay) ---- */
+.c0{--c1:#c8c1ff;--c2:#8d7fff;--ink:#2c2370}
+.c1{--c1:#c2f4e2;--c2:#52d3a6;--ink:#094a37}
+.c2{--c1:#ffdcc6;--c2:#ff9870;--ink:#6a2a10}
+.c3{--c1:#c6e8ff;--c2:#66b8ff;--ink:#0d3a66}
+.c4{--c1:#fff3bd;--c2:#ffc63f;--ink:#5a4200}
+.c5{--c1:#ffd3e6;--c2:#ff80b1;--ink:#6b1038}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg-grad);background-attachment:fixed;display:flex;overflow:hidden;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+.hidden{display:none!important}
+.ico{width:20px;height:20px;flex-shrink:0}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:var(--sh-dark);border-radius:20px}
+::-webkit-scrollbar-track{background:transparent}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ---- floating clay shapes in the background ---- */
+.bgc{position:fixed;border-radius:50%;pointer-events:none;z-index:0;opacity:.5;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:inset 10px 10px 22px rgba(255,255,255,.55),inset -14px -14px 28px rgba(0,0,0,.08);animation:floaty 14s ease-in-out infinite}
+.bgc.a{width:340px;height:340px;right:-110px;top:-90px}
+.bgc.b{width:260px;height:260px;left:-80px;bottom:-70px;animation-delay:-5s}
+.bgc.c{width:120px;height:120px;right:18%;bottom:12%;animation-delay:-9s;opacity:.4}
+[data-theme="dark"] .bgc{opacity:.22}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- clay primitives ---- */
+.clay{background:linear-gradient(145deg,var(--surface-hi),var(--surface));border-radius:32px;box-shadow:var(--out),var(--in)}
+.icon-btn{width:46px;height:46px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--text);background:linear-gradient(145deg,var(--surface-hi),var(--surface));box-shadow:var(--out-sm),var(--in);transition:transform .15s,box-shadow .15s}
+.icon-btn:hover{transform:translateY(-2px)}
+.icon-btn:active{transform:scale(.95);box-shadow:var(--press)}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px 18px;border-radius:20px;font-family:var(--font-head);font-weight:600;font-size:1rem;color:#fff;background:var(--accent-grad);box-shadow:7px 9px 18px var(--accent-glow),-5px -5px 12px var(--sh-light),inset 4px 4px 8px rgba(255,255,255,.45),inset -5px -6px 10px rgba(40,25,160,.38);transition:transform .15s,box-shadow .15s}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(1px) scale(.98);box-shadow:inset 5px 5px 12px rgba(40,25,160,.5)}
+.btn-primary.danger{background:linear-gradient(145deg,#ff9aa6,#f0485f);box-shadow:7px 9px 18px rgba(240,72,95,.35),-5px -5px 12px var(--sh-light),inset 4px 4px 8px rgba(255,255,255,.45),inset -5px -6px 10px rgba(150,10,40,.38)}
+.btn-soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:18px;font-weight:800;color:var(--muted);background:linear-gradient(145deg,var(--surface-hi),var(--surface));box-shadow:var(--out-sm),var(--in);transition:transform .15s}
+.btn-soft:hover{transform:translateY(-2px);color:var(--text)}
+.btn-soft:active{box-shadow:var(--press);transform:scale(.97)}
+.field{width:100%;padding:14px 16px;border-radius:18px;border:2px solid transparent;background:var(--surface);box-shadow:var(--press);color:var(--text);font-weight:700;outline:none;transition:border-color .2s}
+.field:focus{border-color:var(--accent)}
+.field::placeholder{color:var(--muted);font-weight:600}
+.link-danger{color:var(--err);font-weight:800;font-size:.72rem}
+.only-mobile{display:none}
+.top-spacer{display:none}
+
+/* ---- modals ---- */
+.modal-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--overlay);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.modal-wrap.hidden{display:none!important}
+.modal-card{width:100%;max-width:26rem;max-height:92vh;max-height:92dvh;overflow:auto;padding:28px}
+.modal-card h3{font-family:var(--font-head);font-size:1.35rem;font-weight:600;margin-bottom:6px}
+.modal-card .desc{color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.5;margin-bottom:18px;white-space:pre-line}
+.modal-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:20px}
+.modal-actions .btn-primary{width:auto;padding:12px 26px}
+.login-logo{width:72px;height:72px;margin:0 auto 14px}
+#auth-modal{z-index:100}
+#custom-modal{z-index:200}
+
+/* ---- toast ---- */
+#toast-wrap{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{padding:12px 20px;border-radius:20px;font-weight:800;font-size:.9rem;color:var(--text);background:linear-gradient(145deg,var(--surface-hi),var(--surface));box-shadow:var(--out),var(--in);animation:toastIn .3s ease both}
+.toast.ok{color:var(--ok)}.toast.err{color:var(--err)}.toast.warn{color:var(--warn)}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+
+/* =====================================================================
+   SIDEBAR
+   ===================================================================== */
+#sb-backdrop{display:none}
+#sidebar{flex-shrink:0;width:300px;margin:14px;height:calc(100vh - 28px);height:calc(100dvh - 28px);display:flex;flex-direction:column;padding:18px 14px 12px;overflow:hidden;transition:width .3s ease;position:relative;z-index:30}
+.sb-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:0 4px}
+.logo-orb{width:52px;height:52px;border-radius:19px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--accent-grad);box-shadow:6px 8px 16px var(--accent-glow),-4px -4px 10px var(--sh-light),inset 4px 4px 8px rgba(255,255,255,.45),inset -5px -6px 10px rgba(40,25,160,.38)}
+.logo-orb .ico{width:26px;height:26px}
+.sb-title{min-width:0;flex:1}
+.sb-title h1{font-family:var(--font-head);font-size:1.18rem;font-weight:700;line-height:1.1;white-space:nowrap}
+.sb-title p{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--accent);margin-top:3px}
+#sb-toggle .ico{transition:transform .3s}
+.sb-upload{display:flex;flex-direction:column;gap:8px;padding:4px;margin-bottom:10px}
+.sb-upload-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;font-weight:800;color:var(--muted);padding:0 6px}
+.status{font-size:.72rem;font-weight:800;text-align:center;padding:7px 10px;border-radius:14px;background:var(--surface);box-shadow:var(--press);width:100%}
+.status.ok{color:var(--ok)}.status.warn{color:var(--warn);cursor:pointer}.status.err{color:var(--err);cursor:pointer}
+.eyebrow{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted);padding:8px 12px 4px}
+.sb-list{flex:1;overflow-y:auto;padding:6px 4px 10px;display:flex;flex-direction:column;gap:9px}
+.sb-item{display:flex;align-items:center;gap:4px;padding:7px;border-radius:20px;transition:transform .15s,box-shadow .2s,background .2s}
+.sb-item:hover{background:linear-gradient(145deg,var(--surface-hi),var(--surface));box-shadow:var(--out-sm)}
+.sb-item.active{background:var(--surface);box-shadow:var(--press)}
+.sb-main{display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-align:left}
+.sb-folder{width:42px;height:42px;border-radius:15px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--ink);background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:4px 5px 10px rgba(0,0,0,.12),inset 3px 3px 6px rgba(255,255,255,.6),inset -4px -4px 8px rgba(0,0,0,.12)}
+.sb-text{min-width:0;display:flex;flex-direction:column}
+.sb-text b{font-weight:800;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-text small{font-size:.72rem;font-weight:700;color:var(--muted)}
+.sb-actions{display:flex;gap:2px;flex-shrink:0}
+.mini-btn{width:32px;height:32px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);transition:all .15s}
+.mini-btn .ico{width:16px;height:16px}
+.mini-btn:hover{color:var(--accent);background:var(--surface);box-shadow:var(--out-sm)}
+.mini-btn.del:hover{color:var(--err)}
+.sb-foot{padding-top:10px;display:flex;gap:8px;align-items:center}
+.sb-foot-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 14px;border-radius:18px;font-weight:800;font-size:.85rem;color:var(--muted);background:linear-gradient(145deg,var(--surface-hi),var(--surface));box-shadow:var(--out-sm),var(--in)}
+.sb-foot-btn:hover{color:var(--err)}
+
+@media (min-width:861px){
+  body.sb-collapsed #sidebar{width:94px}
+  body.sb-collapsed .sb-label{display:none!important}
+  body.sb-collapsed .sb-head{flex-direction:column;gap:12px;padding:0}
+  body.sb-collapsed #sb-toggle .ico{transform:rotate(180deg)}
+  body.sb-collapsed .sb-item{justify-content:center}
+  body.sb-collapsed .sb-main{flex:none}
+  body.sb-collapsed .sb-upload .btn-primary{padding:14px 0}
+  body.sb-collapsed .sb-upload .sb-ext-btn{padding:12px 0}
+  body.sb-collapsed .sb-foot-btn{padding:12px 0}
+}
+
+/* ---- extractor section ---- */
+.sb-ext-btn{width:100%;padding:12px 14px;border-radius:18px;font-size:.9rem;color:var(--text)}
+.sb-ext-btn.active{background:var(--surface);box-shadow:var(--press);color:var(--accent)}
+.ext-wrap{max-width:860px;margin:4px auto 0;display:flex;flex-direction:column;gap:22px}
+.ext-card{padding:28px;border-radius:34px}
+.ext-hero{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.ext-hero h3{font-family:var(--font-head);font-size:1.45rem;font-weight:700}
+.ext-hero p{color:var(--muted);font-weight:700;font-size:.92rem;margin-top:4px}
+.ext-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ext-field-group{display:flex;flex-direction:column;gap:8px}
+.ext-field-group.full{grid-column:1/-1}
+.ext-field-group label{font-size:.8rem;font-weight:800;color:var(--muted);padding-left:6px}
+.ext-toggle{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;background:var(--surface);box-shadow:var(--press);font-weight:800;font-size:.88rem;cursor:pointer;user-select:none}
+.ext-toggle input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;margin:0}
+.ext-breakdown{display:flex;flex-wrap:wrap;gap:8px}
+.ext-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+.setup-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.setup-tab{padding:10px 18px;border-radius:16px;font-weight:800;font-size:.86rem;color:var(--muted);background:linear-gradient(145deg,var(--surface-hi),var(--surface));box-shadow:var(--out-sm),var(--in);transition:all .15s}
+.setup-tab.active{color:var(--accent);background:var(--surface);box-shadow:var(--press)}
+.tg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--warn);box-shadow:0 0 8px rgba(207,130,0,.5)}
+.tg-dot.ok{background:var(--ok);box-shadow:0 0 8px rgba(15,157,116,.55)}
+.tg-dot.err{background:var(--err);box-shadow:0 0 8px rgba(224,69,82,.55)}
+.setup-note{font-size:.82rem;font-weight:700;color:var(--muted);line-height:1.5;padding:12px 16px;border-radius:16px;background:var(--surface);box-shadow:var(--press);margin-bottom:16px}
+.setup-note a{color:var(--accent);font-weight:800}
+.ext-actions .btn-primary{width:auto;min-width:230px;padding:14px 26px}
+.ext-status{margin-top:16px;padding:12px 16px;border-radius:18px;font-weight:800;font-size:.9rem;background:var(--surface);box-shadow:var(--press);display:flex;align-items:center;gap:10px}
+.ext-status.ok{color:var(--ok)}.ext-status.err{color:var(--err)}.ext-status.warn{color:var(--warn)}
+.field.field-err{border-color:var(--err)!important}
+.mini-spin{width:18px;height:18px;border-radius:50%;flex-shrink:0;border:3px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite}
+.ext-result{padding:24px;border-radius:30px;display:flex;flex-direction:column;gap:14px}
+.ext-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ext-result-head h4{font-family:var(--font-head);font-size:1.18rem;font-weight:700}
+.ext-preview{width:100%;min-height:170px;max-height:280px;resize:vertical;padding:14px 16px;border-radius:18px;border:0;background:var(--surface);box-shadow:var(--press);color:var(--text);font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.5;outline:none}
+@media (max-width:680px){
+  .ext-grid{grid-template-columns:1fr}
+  .ext-card{padding:20px}
+  .ext-actions .btn-primary,.ext-actions .btn-soft{width:100%}
+}
+
+/* =====================================================================
+   MAIN
+   ===================================================================== */
+#main{flex:1;min-width:0;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;z-index:10}
+.topbar{display:flex;align-items:center;gap:12px;padding:max(16px,env(safe-area-inset-top)) 22px 8px 8px;flex-wrap:wrap}
+.search-box{flex:1;min-width:180px;display:flex;align-items:center;gap:10px;padding:0 18px;height:48px;border-radius:18px;background:var(--surface);box-shadow:var(--press);color:var(--muted)}
+.search-box input{flex:1;min-width:0;background:none;border:0;outline:none;font-weight:700;color:var(--text);height:100%}
+.search-box input::placeholder{color:var(--muted);font-weight:600}
+.profile-pill{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:999px;background:linear-gradient(145deg,var(--surface-hi),var(--surface));box-shadow:var(--out-sm),var(--in);transition:transform .15s}
+.profile-pill:hover{transform:translateY(-2px)}
+.profile-pill img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:3px 4px 8px rgba(0,0,0,.18),0 0 0 3px var(--surface-hi)}
+.profile-text{display:flex;flex-direction:column;text-align:left;line-height:1.15}
+.profile-text b{font-size:.85rem;font-weight:800}
+.profile-text small{font-size:.68rem;font-weight:800;color:var(--accent)}
+#main-scroll-area{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 22px 60px 8px;padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.page-head{margin:8px 4px 18px}
+.crumbs{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:12px 16px 22px;margin:-8px -16px -10px}
+.crumb{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-size:.78rem;font-weight:800;padding:7px 14px;border-radius:999px;color:var(--muted);background:linear-gradient(145deg,var(--surface-hi),var(--surface));box-shadow:var(--out-sm)}
+.crumb .ico{width:15px;height:15px}
+.crumb.current{color:var(--accent);box-shadow:var(--press);background:var(--surface)}
+.crumb-sep{color:var(--muted);font-weight:800;flex-shrink:0}
+#page-title{font-family:var(--font-head);font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1;overflow-wrap:anywhere}
+#page-title.is-home{display:none}
+
+/* ---- hero ---- */
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:28px 30px;border-radius:38px;color:#fff;overflow:hidden;background:linear-gradient(135deg,#a79eff 0%,#6d5efc 55%,#5445ea 100%);box-shadow:12px 16px 30px rgba(93,76,230,.38),-8px -8px 20px var(--sh-light),inset 6px 6px 14px rgba(255,255,255,.38),inset -9px -11px 20px rgba(40,25,150,.4);margin-bottom:26px}
+.hero .blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.16);box-shadow:inset 5px 5px 12px rgba(255,255,255,.4),inset -8px -8px 16px rgba(0,0,0,.12);pointer-events:none}
+.hero .b1{width:190px;height:190px;right:-50px;top:-70px}
+.hero .b2{width:90px;height:90px;right:28%;bottom:-40px}
+.hero-text{position:relative;z-index:1;min-width:0;flex:1 1 280px}
+.hero h1{font-family:var(--font-head);font-weight:700;font-size:clamp(1.55rem,3.6vw,2.4rem);line-height:1.12}
+.hero p{margin-top:6px;font-weight:700;opacity:.92;font-size:.98rem}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;font-weight:800;font-size:.84rem;background:rgba(255,255,255,.2);box-shadow:inset 3px 3px 7px rgba(255,255,255,.35),inset -4px -4px 8px rgba(40,25,150,.28),4px 5px 10px rgba(40,25,150,.25)}
+.stat .ico{width:17px;height:17px}
+.ring-wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.26) 0);box-shadow:5px 7px 14px rgba(40,25,150,.4),inset 3px 3px 8px rgba(255,255,255,.4)}
+.ring>div{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:1.35rem;background:linear-gradient(145deg,#7c6eff,#5a4bec);box-shadow:inset 4px 4px 9px rgba(255,255,255,.3),inset -5px -5px 10px rgba(30,15,130,.45)}
+.ring-wrap small{font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+
+/* ---- section titles + continue rail ---- */
+.sec-title{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:600;font-size:1.25rem;margin:10px 4px 0}
+.sec-title .pill{font-family:var(--font-body);font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:999px;color:var(--muted);background:var(--surface);box-shadow:var(--press)}
+.rail-wrap{margin-bottom:26px}
+.rail{display:flex;gap:20px;overflow-x:auto;padding:30px 30px 48px;margin:-18px -30px -26px;scroll-snap-type:x proximity;scroll-padding-left:30px}
+.rail .card{flex:0 0 min(300px,78vw);scroll-snap-align:start}
+
+/* ---- grid + cards ---- */
+#grid-container{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));align-items:start}
+.card{position:relative;padding:12px 12px 16px;border-radius:30px;cursor:pointer;text-align:left;transition:transform .2s,box-shadow .2s;background:linear-gradient(145deg,var(--surface-hi),var(--surface));box-shadow:var(--out),var(--in)}
+.card:hover{transform:translateY(-6px)}
+.card:active{transform:scale(.98)}
+.th{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.th.has-img img{opacity:1}
+.th::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 4px 4px 10px rgba(255,255,255,.5),inset -6px -7px 14px rgba(0,0,0,.2)}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:.5;transition:opacity .3s}
+.ph .ico{width:54px;height:54px;stroke-width:1.6}
+.th.has-img .ph{opacity:0}
+.orb-play{position:absolute;right:12px;bottom:12px;z-index:2;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);background:#fff;box-shadow:5px 7px 14px rgba(0,0,0,.28),inset -3px -3px 7px rgba(0,0,0,.08),inset 3px 3px 6px #fff;transition:transform .2s}
+.orb-play .ico{width:20px;height:20px;margin-left:2px}
+.card:hover .orb-play{transform:scale(1.12)}
+.dur{position:absolute;left:12px;bottom:12px;z-index:2;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:800;color:#fff;background:rgba(32,26,80,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dur:empty{display:none}
+.sticker{position:absolute;left:10px;top:10px;z-index:2;transform:rotate(-4deg);padding:4px 11px;border-radius:12px;font-family:var(--font-head);font-weight:600;font-size:.76rem;color:var(--ink);background:#fff;box-shadow:3px 4px 9px rgba(0,0,0,.22)}
+.sticker.r{left:auto;right:10px;transform:rotate(4deg);display:flex;align-items:center;gap:5px}
+.sticker .ico{width:14px;height:14px}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:rgba(255,255,255,.45)}
+.pbar i{display:block;height:100%;border-radius:0 8px 8px 0;background:var(--accent-grad);box-shadow:0 0 8px var(--accent-glow)}
+.card-body{padding:14px 6px 0}
+.card-title{font-family:var(--font-head);font-weight:600;font-size:1.02rem;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.56em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:.72rem;font-weight:800;color:var(--muted);background:var(--surface);box-shadow:var(--press)}
+.chip .ico{width:14px;height:14px}
+.chip.resume{color:var(--accent)}.chip.done{color:var(--ok)}
+.folder-card .th{aspect-ratio:16/10}
+
+/* ---- empty state ---- */
+.empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:46px 24px;margin:10px auto;max-width:520px;border-radius:36px;background:linear-gradient(145deg,var(--surface-hi),var(--surface));box-shadow:var(--out),var(--in)}
+.empty .big-orb{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--accent-grad);box-shadow:8px 10px 20px var(--accent-glow),inset 5px 5px 10px rgba(255,255,255,.45),inset -7px -7px 14px rgba(40,25,160,.4)}
+.empty .big-orb .ico{width:42px;height:42px}
+.empty h3{font-family:var(--font-head);font-size:1.45rem;font-weight:600}
+.empty p{color:var(--muted);font-weight:700;max-width:34ch}
+.empty .btn-primary{width:auto;padding:13px 28px;margin-top:6px}
+
+/* =====================================================================
+   PLAYER  (dark clay)
+   ===================================================================== */
+#player-overlay{position:fixed;inset:0;z-index:150;background:#07071a;display:flex;flex-direction:column}
+#player-wrap{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+#main-player{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#p-tap{position:absolute;inset:0;z-index:10}
+#p-spinner{position:absolute;inset:0;z-index:10;align-items:center;justify-content:center;pointer-events:none}
+.spin{width:58px;height:58px;border-radius:50%;border:6px solid rgba(255,255,255,.16);border-top-color:#9d93ff;animation:spin 1s linear infinite;box-shadow:0 0 30px rgba(109,94,252,.5)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#p-flash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:12;padding:12px 26px;border-radius:999px;font-family:var(--font-head);font-weight:600;font-size:1.25rem;color:#fff;pointer-events:none;transition:opacity .2s;background:rgba(40,36,100,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:6px 8px 18px rgba(0,0,0,.4),inset 3px 3px 8px rgba(255,255,255,.18)}
+#p-error{position:absolute;inset:0;z-index:30;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#fff;background:rgba(10,10,35,.92)}
+#p-error h3{font-family:var(--font-head);font-size:1.5rem;font-weight:600}
+#p-error p{color:#b9bce8;max-width:34ch;font-weight:600}
+#p-error .btn-primary{width:auto;padding:12px 32px}
+#p-top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 34px max(16px,env(safe-area-inset-left));background:linear-gradient(to bottom,rgba(5,5,25,.85),transparent)}
+#p-bottom{position:absolute;bottom:0;left:0;right:0;z-index:20;padding:50px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:linear-gradient(to top,rgba(5,5,25,.88),transparent)}
+#p-top,#p-bottom{transition:opacity .3s}
+#player-wrap.controls-hidden #p-top,#player-wrap.controls-hidden #p-bottom{opacity:0;pointer-events:none}
+#player-wrap.controls-hidden{cursor:none}
+.p-title{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 20px;border-radius:999px;background:rgba(46,42,110,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:5px 7px 16px rgba(0,0,0,.4),inset 3px 3px 7px rgba(255,255,255,.16),inset -4px -4px 8px rgba(0,0,0,.3)}
+#player-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-head);font-weight:600;font-size:1rem;color:#fff}
+#p-counter{font-weight:800;font-size:.8rem;color:#b9bce8;flex-shrink:0}
+.p-panel{max-width:980px;margin:0 auto;padding:10px 18px 12px;border-radius:32px;background:linear-gradient(145deg,rgba(66,62,140,.78),rgba(30,28,76,.82));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:10px 14px 30px rgba(0,0,0,.5),-3px -3px 10px rgba(255,255,255,.06),inset 4px 4px 10px rgba(255,255,255,.14),inset -6px -7px 14px rgba(0,0,0,.38)}
+.p-btn{width:44px;height:44px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.05));box-shadow:4px 5px 10px rgba(0,0,0,.4),inset 2px 2px 5px rgba(255,255,255,.22),inset -3px -3px 6px rgba(0,0,0,.32);transition:transform .15s}
+.p-btn:hover{transform:translateY(-2px)}
+.p-btn:active{transform:scale(.94)}
+.p-btn:disabled{opacity:.3;pointer-events:none}
+.p-btn.wide{width:auto;padding:0 16px;gap:8px;font-weight:800;font-size:.85rem;border-radius:999px}
+#p-play{width:58px;height:58px;border-radius:50%;background:var(--accent-grad);box-shadow:6px 8px 16px rgba(60,40,200,.55),inset 3px 3px 8px rgba(255,255,255,.45),inset -4px -5px 9px rgba(30,15,140,.45)}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#p-seek{position:relative;height:30px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.seek-track{position:relative;width:100%;height:9px;border-radius:99px;background:rgba(0,0,0,.4);box-shadow:inset 2px 2px 5px rgba(0,0,0,.5),inset -1px -1px 3px rgba(255,255,255,.12);overflow:hidden}
+#p-buffer{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.2);border-radius:99px}
+#p-progress{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#b2a9ff,#6d5efc);box-shadow:0 0 12px rgba(109,94,252,.8)}
+#p-thumb{position:absolute;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:3px 4px 8px rgba(0,0,0,.45),inset -2px -2px 5px rgba(0,0,0,.12),0 0 0 4px rgba(109,94,252,.5)}
+#p-tooltip{position:absolute;bottom:34px;transform:translateX(-50%);padding:4px 11px;border-radius:12px;font-size:.74rem;font-weight:800;color:#fff;background:rgba(46,42,110,.95);pointer-events:none}
+.p-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.p-left{order:3;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+#p-time{order:1;font-weight:800;font-size:.84rem;color:#fff;font-variant-numeric:tabular-nums}
+.p-right{order:2;margin-left:auto;display:flex;align-items:center;gap:8px}
+.vol-group{display:none;align-items:center;gap:8px;margin-left:10px}
+.p-divider{display:none}
+.p-range{-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:rgba(0,0,0,.4);outline:none;cursor:pointer;box-shadow:inset 1px 1px 3px rgba(0,0,0,.5)}
+.p-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:2px 3px 6px rgba(0,0,0,.5)}
+.p-range::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
+.speed-wrap{position:relative}
+#p-speed-menu{position:absolute;bottom:56px;right:0;width:168px;padding:10px;border-radius:24px;background:linear-gradient(145deg,rgba(66,62,140,.96),rgba(30,28,76,.98));box-shadow:8px 12px 26px rgba(0,0,0,.55),inset 3px 3px 8px rgba(255,255,255,.14)}
+#p-speed-menu p{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#b9bce8;text-align:center;margin:2px 0 8px}
+#p-speed-list{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.sp-item{width:100%;text-align:left;padding:9px 14px;border-radius:14px;font-weight:800;font-size:.85rem;color:#d5d7ff}
+.sp-item:hover{background:rgba(255,255,255,.1)}
+.sp-item.active{background:var(--accent-grad);color:#fff;box-shadow:3px 4px 8px rgba(0,0,0,.35),inset 2px 2px 5px rgba(255,255,255,.35)}
+
+@media (min-width:861px){
+  .p-left{order:1;width:auto;justify-content:flex-start}
+  #p-time{order:2;flex:1;margin-left:14px}
+  .p-right{order:3;margin-left:0}
+  .vol-group{display:flex}
+  .p-divider{display:block;width:2px;height:26px;border-radius:2px;margin:0 6px;background:rgba(0,0,0,.3);box-shadow:1px 0 0 rgba(255,255,255,.1)}
+}
+
+/* =====================================================================
+   RESPONSIVE  (tablet / phone)
+   ===================================================================== */
+@media (max-width:860px){
+  body{display:block}
+  .only-mobile{display:inline-flex}
+  #sidebar{position:fixed;left:0;top:0;bottom:0;margin:0;height:100vh;height:100dvh;width:min(88vw,330px);border-radius:0 34px 34px 0;transform:translateX(-112%);transition:transform .3s ease;z-index:90}
+  body.sb-open #sidebar{transform:none}
+  #sb-backdrop{display:block;position:fixed;inset:0;z-index:80;background:var(--overlay);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
+  body.sb-open #sb-backdrop{opacity:1;pointer-events:auto}
+  #main{width:100%}
+  .topbar{padding:max(12px,env(safe-area-inset-top)) 14px 6px 14px;gap:10px}
+  .search-box{order:5;flex:1 1 100%}
+  .profile-text{display:none}
+  .profile-pill{padding:4px}
+  .top-spacer{display:block;flex:1}
+  #main-scroll-area{padding:6px 14px calc(60px + env(safe-area-inset-bottom)) 14px}
+  .hero{padding:22px 20px;border-radius:32px}
+  .hero{flex-wrap:nowrap;gap:14px}.hero-text{flex:1 1 0;min-width:0}
+  .ring{width:78px;height:78px}.ring>div{width:58px;height:58px;font-size:1rem}.ring-wrap small{font-size:.58rem;text-align:center}
+  #grid-container{gap:20px}
+}
+@media (max-width:520px){
+  #grid-container{grid-template-columns:1fr}
+  .card-title{min-height:0}
+  .hero-stats .stat{font-size:.78rem;padding:8px 12px}
+  .modal-card{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- floating clay shapes -->
+<div class="bgc a" style="--c1:#d6cfff;--c2:#a79bff"></div>
+<div class="bgc b" style="--c1:#ffd9c4;--c2:#ff9f7d"></div>
+<div class="bgc c" style="--c1:#c2f4e2;--c2:#52d3a6"></div>
+
+<!-- LOGIN (Optional Cloud Sync) -->
+<div id="auth-modal" class="modal-wrap hidden">
+  <div class="clay modal-card" style="text-align:center">
+    <div class="logo-orb login-logo">
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
+    </div>
+    <h3 style="font-size:1.6rem">Cloud Sync Login</h3>
+    <p class="desc" style="margin-bottom:20px">Optional: Sign in to sync your playlists to the cloud, or continue in Local Mode without signing in 📚</p>
+    <div style="display:flex;flex-direction:column;gap:14px;text-align:left">
+      <input type="email" id="login-email" class="field" placeholder="Email" autocomplete="username">
+      <input type="password" id="login-pass" class="field" placeholder="Password" autocomplete="current-password">
+      <button onclick="window.loginUser()" id="login-btn" class="btn-primary" style="margin-top:6px">Login</button>
+      <button onclick="window.useLocalMode()" class="btn-soft" style="width:100%">Continue Without Login (Local Mode)</button>
+      <p id="login-error" class="hidden" style="color:var(--err);font-weight:800;font-size:.8rem;text-align:center"></p>
+    </div>
+  </div>
+</div>
+
+<!-- DIALOG -->
+<div id="custom-modal" class="modal-wrap hidden">
+  <div class="clay modal-card">
+    <h3 id="modal-title">Title</h3>
+    <p id="modal-desc" class="desc">Description</p>
+    <input type="text" id="modal-input" class="field hidden">
+    <div class="modal-actions">
+      <button id="modal-btn-cancel" class="btn-soft">Cancel</button>
+      <button id="modal-btn-confirm" class="btn-primary">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-wrap"></div>
+<div id="sb-backdrop" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar" class="clay">
+  <div class="sb-head">
+    <div class="logo-orb">
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
+    </div>
+    <div class="sb-label sb-title"><h1>Rahul's Tele</h1><p>Study Edition</p></div>
+    <button id="sb-toggle" class="icon-btn" onclick="toggleSidebar()" title="Sidebar collapse / expand" aria-label="Toggle sidebar">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg>
+    </button>
+  </div>
+
+  <div class="sb-upload">
+    <input type="file" id="file-upload" class="hidden" accept=".txt,text/plain" multiple>
+    <button class="btn-primary" onclick="document.getElementById('file-upload').click()" title="Add .txt list">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span class="sb-label">Add .txt list</span>
+    </button>
+    <button id="sb-extractor-btn" class="btn-soft sb-ext-btn" onclick="window.openExtractor()" title="Extract Videos from Telegram">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span class="sb-label">Extract Videos</span>
+    </button>
+    <button id="sb-setup-btn" class="btn-soft sb-ext-btn" onclick="window.openSetup()" title="Telegram API & Session Setup">
+      <span id="tg-conn-dot" class="tg-dot"></span>
+      <span id="tg-conn-label" class="sb-label">Telegram Setup</span>
+    </button>
+    <div class="sb-label sb-upload-meta"><span id="file-name">Add Groups</span><button id="clear-btn" class="link-danger hidden" onclick="window.clearAllGroups()">Clear all</button></div>
+    <button id="cloud-sync-status" class="sb-label status hidden" onclick="window.retrySync()" title="Tap to sync again">☁️ Synced</button>
+  </div>
+
+  <div class="sb-label eyebrow">My subjects</div>
+  <nav id="sidebar-folders" class="sb-list"></nav>
+
+  <div class="sb-foot">
+    <button id="cloud-auth-btn" class="sb-foot-btn" onclick="window.handleCloudAuthBtn()" title="Cloud Sync / Sign out">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span id="cloud-auth-label" class="sb-label">Cloud Sync</span>
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+  <header class="topbar">
+    <button class="icon-btn only-mobile" onclick="toggleSidebar()" aria-label="Open menu" title="Menu">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+    </button>
+    <div class="top-spacer"></div>
+    <div class="search-box">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      <input id="search-input" type="search" placeholder="Search lectures or subjects..." autocomplete="off">
+    </div>
+    <button id="theme-btn" class="icon-btn" onclick="toggleTheme()" aria-label="Theme" title="Light / Dark"></button>
+    <div>
+      <input type="file" id="profile-pic-upload" class="hidden" accept="image/*" onchange="uploadProfilePic(event)">
+      <button class="profile-pill" onclick="document.getElementById('profile-pic-upload').click()" title="Change profile photo">
+        <img id="profile-img" alt="Profile">
+        <span class="profile-text"><b id="profile-name">Rahul Sharma</b><small>Student</small></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="main-scroll-area">
+    <div class="page-head">
+      <div id="breadcrumbs" class="crumbs noscroll"></div>
+      <h2 id="page-title">Home</h2>
+    </div>
+    <div id="home-extra"></div>
+    <div id="grid-container"></div>
+    <section id="extractor-view" class="ext-wrap hidden">
+      <div class="clay ext-card">
+        <div class="ext-hero">
+          <div class="logo-orb">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <h3>Telegram Video Extractor</h3>
+            <p>Paste the first and last video links of any group or channel to extract all videos into a .txt file.</p>
+          </div>
+        </div>
+
+        <div class="ext-grid">
+          <div class="ext-field-group">
+            <label for="ext-first-link">First Video Link *</label>
+            <input type="text" id="ext-first-link" class="field" placeholder="Paste first video link (e.g. https://t.me/c/123456/1)" oninput="this.classList.remove('field-err')">
+          </div>
+          <div class="ext-field-group">
+            <label for="ext-last-link">Last Video Link *</label>
+            <input type="text" id="ext-last-link" class="field" placeholder="Paste last video link (e.g. https://t.me/c/123456/100)" oninput="this.classList.remove('field-err')">
+          </div>
+          <div class="ext-field-group">
+            <label for="ext-batch-name">Playlist / File Name (Optional)</label>
+            <input type="text" id="ext-batch-name" class="field" placeholder="Enter folder name (e.g. Science Batch 2025)">
+          </div>
+          <div class="ext-field-group">
+            <label for="ext-index-link">Index Message Link (Optional — pinned index only)</label>
+            <input type="text" id="ext-index-link" class="field" placeholder="Optional: pinned index post link" oninput="this.classList.remove('field-err')">
+          </div>
+          <div class="ext-field-group full">
+            <label class="ext-toggle">
+              <input type="checkbox" id="ext-group-subject" checked>
+              <span>Auto-Divide into Subject Folders (Physics, Chemistry, Biology, etc.)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ext-actions">
+          <button id="ext-run-btn" class="btn-primary" onclick="window.runExtractor()">
+            <span id="ext-btn-spin" class="mini-spin hidden"></span>
+            <svg id="ext-btn-ico" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Extract &amp; Download .txt</span>
+          </button>
+          <button class="btn-soft" onclick="document.getElementById('file-upload').click()">📂 Upload .txt File</button>
+        </div>
+
+        <div id="ext-status" class="ext-status hidden"></div>
+      </div>
+
+      <div id="ext-result" class="clay ext-result hidden">
+        <div class="ext-result-head">
+          <h4 id="ext-result-title">Extracted Videos</h4>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn-soft" onclick="window.downloadExtractedTxt()">⬇ Download .txt</button>
+            <button class="btn-primary" style="width:auto;padding:12px 22px" onclick="window.addExtractedToLibrary()">➕ Add to Library &amp; Watch</button>
+          </div>
+        </div>
+        <div id="ext-breakdown" class="ext-breakdown hidden"></div>
+        <textarea id="ext-preview" class="ext-preview" readonly></textarea>
+      </div>
+    </section>
+
+    <section id="setup-view" class="ext-wrap hidden">
+      <div class="clay ext-card">
+        <div class="ext-hero">
+          <div class="logo-orb">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <h3>Telegram Setup (No CLI Needed)</h3>
+            <p>Connect your Telegram account using your API ID, API Hash, and OTP — or paste an existing Session String.</p>
+          </div>
+        </div>
+
+        <div id="setup-conn-banner" class="ext-status warn">⏳ Checking server status...</div>
+
+        <div class="setup-tabs" style="margin-top:16px">
+          <button id="tab-btn-otp" class="setup-tab active" onclick="window.switchSetupTab('otp')">📱 Mobile + OTP Login (Easiest)</button>
+          <button id="tab-btn-direct" class="setup-tab" onclick="window.switchSetupTab('direct')">🔑 Paste Session String</button>
+        </div>
+
+        <!-- TAB 1 (DEFAULT): OTP LOGIN IN BROWSER -->
+        <div id="setup-tab-otp">
+          <div class="setup-note">
+            Enter your Telegram <b>API ID</b> and <b>API Hash</b> (from <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a>) along with your mobile number — after OTP verification, your session will be generated and saved to <code>.env</code> automatically.
+          </div>
+
+          <div class="ext-grid">
+            <div id="otp-custom-api-id" class="ext-field-group">
+              <label for="otp-api-id">Telegram API ID *</label>
+              <input type="text" id="otp-api-id" class="field" placeholder="e.g. 12345678">
+            </div>
+            <div id="otp-custom-api-hash" class="ext-field-group">
+              <label for="otp-api-hash">Telegram API Hash *</label>
+              <input type="text" id="otp-api-hash" class="field" placeholder="e.g. 0123456789abcdef0123456789abcdef">
+            </div>
+            <div class="ext-field-group full">
+              <label for="otp-phone">Telegram Mobile Number (with country code, e.g. +91)</label>
+              <input type="text" id="otp-phone" class="field" placeholder="+919876543210">
+            </div>
+          </div>
+          <div class="ext-actions">
+            <button id="otp-send-btn" class="btn-primary" onclick="window.sendTelegramOtp()">📩 Send OTP</button>
+          </div>
+
+          <div id="otp-verify-box" class="hidden" style="margin-top:20px;padding-top:18px;border-top:2px dashed var(--sh-dark)">
+            <div class="ext-grid">
+              <div class="ext-field-group">
+                <label for="otp-code">Telegram OTP Code</label>
+                <input type="text" id="otp-code" class="field" placeholder="12345">
+              </div>
+              <div id="otp-2fa-group" class="ext-field-group">
+                <label for="otp-password">2FA Password (leave blank if not enabled)</label>
+                <input type="password" id="otp-password" class="field" placeholder="Optional 2FA password">
+              </div>
+            </div>
+            <div class="ext-actions">
+              <button id="otp-verify-btn" class="btn-primary" onclick="window.verifyTelegramOtp()">✅ Verify &amp; Connect</button>
+            </div>
+          </div>
+
+          <div id="otp-session-box" class="hidden" style="margin-top:18px">
+            <label style="font-size:.8rem;font-weight:800;color:var(--ok);display:block;margin-bottom:6px">✅ Your new Session String has been generated and saved (you can copy it as a backup):</label>
+            <textarea id="otp-session-out" class="ext-preview" style="min-height:85px" readonly></textarea>
+          </div>
+        </div>
+
+        <!-- TAB 2: DIRECT SESSION STRING -->
+        <div id="setup-tab-direct" class="hidden">
+          <div class="setup-note">
+            If you already have a saved <b>Session String</b> from a previous OTP login, enter your API ID, API Hash, and Session String below to connect immediately.
+          </div>
+
+          <div class="ext-grid">
+            <div id="setup-custom-api-id" class="ext-field-group">
+              <label for="setup-api-id">Telegram API ID *</label>
+              <input type="text" id="setup-api-id" class="field" placeholder="e.g. 12345678">
+            </div>
+            <div id="setup-custom-api-hash" class="ext-field-group">
+              <label for="setup-api-hash">Telegram API Hash *</label>
+              <input type="text" id="setup-api-hash" class="field" placeholder="e.g. 0123456789abcdef0123456789abcdef">
+            </div>
+            <div class="ext-field-group full">
+              <label for="setup-session-str">Session String *</label>
+              <input type="password" id="setup-session-str" class="field" placeholder="Paste your Telegram StringSession here...">
+            </div>
+          </div>
+          <div class="ext-actions">
+            <button id="setup-connect-btn" class="btn-primary" onclick="window.connectWithSession()">💾 Save &amp; Connect</button>
+          </div>
+        </div>
+
+        <div id="setup-msg" class="ext-status hidden"></div>
+
+        <div class="ext-actions" style="margin-top:14px">
+          <button id="setup-go-ext-btn" class="btn-primary hidden" onclick="window.openExtractor()">⚡ Open Video Extractor</button>
+          <button id="setup-disconnect-btn" class="btn-soft hidden" onclick="window.disconnectTelegram()">🔌 Disconnect Session</button>
+          <button id="setup-reset-btn" class="btn-soft" style="color:var(--err)" onclick="window.resetAllData()">🔄 Reset App (Fresh Start)</button>
+        </div>
+
+        <details style="margin-top:20px" class="setup-note">
+          <summary style="cursor:pointer;font-weight:800;font-size:.9rem">❓ How to get an API ID, API Hash, and Session String?</summary>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <p><b>1. How to get your free API ID &amp; API Hash (One-Time):</b></p>
+            <p>• Open <a href="https://my.telegram.org" target="_blank" rel="noopener">https://my.telegram.org</a> in your browser and sign in with your Telegram phone number.<br>
+               • Enter the confirmation code sent to your Telegram app.<br>
+               • Click <b>API development tools</b>.<br>
+               • Fill in any App title (e.g. <code>TelePlay</code>), Short name (e.g. <code>teleplay</code>), select <b>Desktop</b>, and click <b>Create application</b>.<br>
+               • Copy your <b>App api_id</b> and <b>App api_hash</b> and paste them into the fields above.</p>
+            <p><b>2. Where does the Session String come from?</b> Use the <b>"Mobile + OTP Login"</b> tab above with your API ID, API Hash, and Mobile Number (<code>+91...</code>). After OTP verification, this app automatically generates your Session String, saves it to <code>.env</code>, and displays it for backup.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ============== VIDEO PLAYER ============== -->
+<div id="player-overlay" class="hidden">
+  <div id="player-wrap">
+    <video id="main-player" playsinline></video>
+    <div id="p-tap"></div>
+    <div id="p-spinner" style="display:none"><div class="spin"></div></div>
+    <div id="p-flash" style="opacity:0"></div>
+
+    <div id="p-error" style="display:none">
+      <div class="logo-orb" style="width:72px;height:72px;background:linear-gradient(145deg,#ff9aa6,#f0485f)"><svg class="ico" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <h3>Failed to load video</h3>
+      <p>Make sure <b>start.bat</b> is running and Telegram is connected, then click Retry.</p>
+      <button onclick="window.retryPlayer()" class="btn-primary">Retry</button>
+    </div>
+
+    <div id="p-top">
+      <button id="p-back" onclick="window.closePlayer()" class="p-btn" title="Back (Esc)"></button>
+      <div class="p-title"><h2 id="player-title">Video Title</h2><span id="p-counter"></span></div>
+    </div>
+
+    <div id="p-bottom">
+      <div class="p-panel">
+        <div id="p-seek">
+          <div class="seek-track"><div id="p-buffer" style="width:0"></div><div id="p-progress" style="width:0"></div></div>
+          <div id="p-thumb" style="left:0"></div>
+          <div id="p-tooltip" style="display:none">0:00</div>
+        </div>
+        <div class="p-row">
+          <div class="p-left">
+            <button id="p-prev" class="p-btn" title="Previous (P)"></button>
+            <button id="p-back10" class="p-btn" title="Back 10s (J)"></button>
+            <button id="p-play" class="p-btn" title="Play / Pause (Space)"></button>
+            <button id="p-fwd10" class="p-btn" title="Forward 10s (L)"></button>
+            <button id="p-next" class="p-btn" title="Next (N)"></button>
+            <div class="vol-group">
+              <span class="p-divider"></span>
+              <button id="p-mute" class="p-btn" title="Mute (M)"></button>
+              <input id="p-volume" type="range" min="0" max="1" step="0.05" value="1" class="p-range" style="width:84px">
+            </div>
+          </div>
+          <span id="p-time">0:00 / 0:00</span>
+          <div class="p-right">
+            <div id="p-speed-wrap" class="speed-wrap">
+              <button id="p-speed-btn" class="p-btn wide" title="Speed (&lt; &gt;)"><span id="p-speed-label">1x</span></button>
+              <div id="p-speed-menu" class="hidden"><p>Speed</p><div id="p-speed-list"></div></div>
+            </div>
+            <button id="p-pip" class="p-btn" title="Picture in picture"></button>
+            <button id="p-fs" class="p-btn" title="Fullscreen (F)"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// Firebase Config for Optional Cloud Sync
+const firebaseConfig = {
+    apiKey: "AIzaSyCBvg9PTdRnopH0TuozrLUqnxcYcjfvxkU",
+    authDomain: "tele-play.firebaseapp.com",
+    projectId: "tele-play",
+    storageBucket: "tele-play.firebasestorage.app",
+    messagingSenderId: "574601115661",
+    appId: "1:574601115661:web:65439dde673251528cbd44",
+    measurementId: "G-T6Q0K8FWXJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+// ==========================================
+// LOCAL SERVER (start.bat)
+// ==========================================
+const SERVER_URL = (window.location.origin && window.location.origin.startsWith('http')) ? window.location.origin : "http://localhost:3000";
+const CHUNK_SIZE = 200000;
+const PROFILE_NAME = "Rahul Sharma";
+const LOCAL_GROUPS_KEY = "tele_local_groups_v1";
+
+// Global State
+window.globalTree = { _subfolders: {}, _videos: [], _name: "Home", _path: ["Home"] };
+window.videoIndex = {};          // videoId -> { path, i }
+window.currentPath = ["Home"];
+window.currentPlaylist = [];
+window.currentIndex = -1;
+window.activeVideoData = null;
+window.savedGroups = {};
+window.groupMeta = {};
+window.unsynced = {};
+window.cloudOk = null;
+window.currentUserUid = null;
+window.filterText = '';
+window.activeSpecialView = null; // null | 'extractor' | 'setup'
+window.lastExtracted = null;
+window.tgStatus = { ready: false, needsSetup: true, user: null, lastError: null };
+
+const LINE_LINK_RE = /(.*) - https:\/\/t\.me\/(?:c\/)?([a-zA-Z0-9_]+)\/(\d+)/;
+const INPUT_LINK_RE = /t\.me\/(?:c\/)?([a-zA-Z0-9_]+)\/(?:\d+\/)?(\d+)/;
+
+// ---------------------------------------------------------------
+// ICONS
+// ---------------------------------------------------------------
+const ui = (inner) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const UI = {
+    folder: ui('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+    play: '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>',
+    edit: ui('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+    trash: ui('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>'),
+    home: ui('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),
+    film: ui('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/>'),
+    check: ui('<polyline points="20 6 9 17 4 12"/>'),
+    clock: ui('<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>'),
+    arrow: ui('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>'),
+    upload: ui('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'),
+    book: ui('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'),
+    layers: ui('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'),
+    sun: ui('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+    moon: ui('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>')
+};
+
+function toast(msg, kind = '') {
+    const el = document.createElement('div');
+    el.className = 'toast ' + kind;
+    el.textContent = msg;
+    $('toast-wrap').appendChild(el);
+    setTimeout(() => { el.style.transition = 'opacity .3s'; el.style.opacity = 0; setTimeout(() => el.remove(), 320); }, 3000);
+}
+
+const isMobile = () => window.matchMedia('(max-width: 860px)').matches;
+
+// ---------------------------------------------------------------
+// SIDEBAR / THEME / PROFILE
+// ---------------------------------------------------------------
+window.openSidebar = () => document.body.classList.add('sb-open');
+window.closeSidebar = () => document.body.classList.remove('sb-open');
+window.toggleSidebar = () => {
+    if (isMobile()) { document.body.classList.toggle('sb-open'); return; }
+    const collapsed = document.body.classList.toggle('sb-collapsed');
+    lsSet('tele_sb', collapsed ? '1' : '0');
+};
+window.sidebarNav = (name) => { window.navigateTo(['Home', name]); if (isMobile()) window.closeSidebar(); };
+window.goHome = () => { window.navigateTo(['Home']); if (isMobile()) window.closeSidebar(); };
+
+function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    lsSet('tele_theme', t);
+    $('theme-btn').innerHTML = t === 'dark' ? UI.sun : UI.moon;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#14173a' : '#ebe8ff');
+}
+window.toggleTheme = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+function defaultAvatar() {
+    const initials = PROFILE_NAME.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a79eff"/><stop offset="1" stop-color="#6d5efc"/></linearGradient></defs><rect width="96" height="96" fill="url(#g)"/><text x="48" y="60" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">${initials}</text></svg>`;
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+window.uploadProfilePic = (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            const s = 160, c = document.createElement('canvas');
+            c.width = c.height = s;
+            const m = Math.min(img.width, img.height);
+            c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, s, s);
+            const data = c.toDataURL('image/jpeg', 0.85);
+            $('profile-img').src = data;
+            lsSet('tele_profile_pic', data);
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+    event.target.value = '';
+};
+
+// ---------------------------------------------------------------
+// CUSTOM MODAL
+// ---------------------------------------------------------------
+window.showModal = function (options) {
+    return new Promise((resolve) => {
+        const modal = $('custom-modal');
+        const inputEl = $('modal-input');
+        const btnCancel = $('modal-btn-cancel');
+        const btnConfirm = $('modal-btn-confirm');
+
+        $('modal-title').innerText = options.title || 'Notice';
+        $('modal-desc').innerText = options.desc || '';
+
+        if (options.showInput) {
+            inputEl.classList.remove('hidden');
+            inputEl.value = options.inputValue || '';
+            setTimeout(() => { inputEl.focus(); inputEl.select(); }, 100);
+        } else {
+            inputEl.classList.add('hidden');
+        }
+
+        btnConfirm.classList.toggle('danger', !!options.isDanger);
+        btnConfirm.innerText = options.confirmText || 'Confirm';
+        btnCancel.style.display = options.hideCancel ? 'none' : '';
+        modal.classList.remove('hidden');
+
+        const cleanup = () => {
+            modal.classList.add('hidden');
+            btnCancel.onclick = null;
+            btnConfirm.onclick = null;
+            inputEl.onkeydown = null;
+        };
+        btnCancel.onclick = () => { cleanup(); resolve(null); };
+        btnConfirm.onclick = () => { cleanup(); resolve(options.showInput ? inputEl.value : true); };
+        inputEl.onkeydown = (e) => {
+            if (e.key === 'Enter') btnConfirm.click();
+            if (e.key === 'Escape') btnCancel.click();
+        };
+    });
+};
+
+// ---------------------------------------------------------------
+// AUTH (Cloud Sync Optional — App Works Locally Too!)
+// ---------------------------------------------------------------
+window.loginUser = async () => {
+    const email = $('login-email').value;
+    const pass = $('login-pass').value;
+    const btn = $('login-btn');
+    const err = $('login-error');
+    btn.innerText = "Authenticating...";
+    err.classList.add('hidden');
+    try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        btn.innerText = "Login";
+    } catch (error) {
+        btn.innerText = "Login";
+        err.innerText = error.message;
+        err.classList.remove('hidden');
+    }
+};
+$('login-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') window.loginUser(); });
+$('login-email').addEventListener('keydown', (e) => { if (e.key === 'Enter') window.loginUser(); });
+
+window.useLocalMode = () => {
+    $('auth-modal').classList.add('hidden');
+    loadLocalLibrary();
+};
+
+window.handleCloudAuthBtn = async () => {
+    if (window.currentUserUid) {
+        await signOut(auth);
+        window.currentUserUid = null;
+        $('cloud-auth-label').textContent = 'Cloud Sync';
+        loadLocalLibrary();
+        toast('Switched to Local Mode', 'ok');
+    } else {
+        $('auth-modal').classList.remove('hidden');
+    }
+};
+
+window.logoutUser = window.handleCloudAuthBtn;
+
+onAuthStateChanged(auth, async (user) => {
+    const modal = $('auth-modal');
+    if (user) {
+        window.currentUserUid = user.uid;
+        modal.classList.add('hidden');
+        $('cloud-auth-label').textContent = 'Sign out';
+        await fetchGroupsFromCloud();
+    } else {
+        window.currentUserUid = null;
+        $('cloud-auth-label').textContent = 'Cloud Sync';
+        await loadLocalLibrary();
+    }
+});
+
+// ---------------------------------------------------------------
+// LOCAL LIBRARY STORAGE (Portable Folder JSON + localStorage)
+// ---------------------------------------------------------------
+function saveLocalCacheOnly() {
+    lsSet(LOCAL_GROUPS_KEY, JSON.stringify(window.savedGroups || {}));
+}
+
+async function saveLocalLibrary() {
+    saveLocalCacheOnly();
+    try {
+        await fetch(`${SERVER_URL}/api/library`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ groups: window.savedGroups || {} }),
+        });
+    } catch (e) { /* server offline fallback: localStorage already saved */ }
+}
+
+async function loadLocalLibrary() {
+    let groups = {};
+    try {
+        const lsRaw = JSON.parse(lsGet(LOCAL_GROUPS_KEY) || '{}');
+        if (lsRaw && typeof lsRaw === 'object') groups = lsRaw;
+    } catch (e) {}
+
+    try {
+        const res = await fetch(`${SERVER_URL}/api/library`);
+        if (res.ok) {
+            const data = await res.json();
+            if (data && data.groups && Object.keys(data.groups).length > 0) {
+                groups = { ...groups, ...data.groups };
+            }
+        }
+    } catch (e) {}
+
+    window.savedGroups = groups;
+    window.groupMeta = {};
+    window.unsynced = {};
+    saveLocalCacheOnly();
+    updateUIWithGroups();
+}
+
+// ---------------------------------------------------------------
+// DATABASE SYNC (Firestore REST)
+// ---------------------------------------------------------------
+const DB_CANDIDATES = ['default', '(default)'];
+let dbIndex = 0;
+{ const saved = DB_CANDIDATES.indexOf(lsGet('tele_dbid')); if (saved >= 0) dbIndex = saved; }
+const fsBase = () => `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${DB_CANDIDATES[dbIndex]}/documents`;
+const groupsPath = () => `users/${window.currentUserUid}/groups`;
+const docPath = (id) => `${groupsPath()}/${encodeURIComponent(id)}`;
+const fsStr = (v) => ({ stringValue: String(v) });
+const fsInt = (v) => ({ integerValue: String(v) });
+const newDocId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+
+async function fsRequestOnce(method, path, { body, query, timeout = 60000 } = {}) {
+    const user = auth.currentUser;
+    if (!user) throw { code: 'unauthenticated', message: 'Session expired. Please sign in again.' };
+    const token = await user.getIdToken();
+    const params = new URLSearchParams({ key: firebaseConfig.apiKey, ...(query || {}) });
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeout);
+    let res;
+    try {
+        res = await fetch(`${fsBase()}/${path}?${params}`, {
+            method,
+            headers: { 'Authorization': `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+            body: body ? JSON.stringify(body) : undefined,
+            signal: ctrl.signal
+        });
+    } catch (e) {
+        if (e && e.name === 'AbortError') throw { code: 'timeout', message: `Firestore did not respond within ${timeout / 1000}s.` };
+        throw { code: 'network', message: 'Network error.' };
+    } finally {
+        clearTimeout(timer);
+    }
+    if (!res.ok) {
+        let msg = `HTTP ${res.status}`, status = '';
+        try { const j = await res.json(); if (j.error) { msg = j.error.message || msg; status = j.error.status || ''; } } catch (e) {}
+        throw { code: status === 'PERMISSION_DENIED' ? 'permission-denied' : (status || String(res.status)).toLowerCase(), message: `Firestore Error: ${msg}` };
+    }
+    return res.status === 204 ? {} : res.json();
+}
+
+const isDbProblem = (e) => e && (e.code === 'permission-denied' || /does not exist/i.test(e.message || ''));
+async function fsRequest(method, path, opts = {}) {
+    const usedIdx = dbIndex;
+    try { return await fsRequestOnce(method, path, opts); }
+    catch (first) {
+        if (!isDbProblem(first)) throw first;
+        if (dbIndex !== usedIdx) return fsRequestOnce(method, path, opts);
+        const startIdx = dbIndex;
+        for (let k = 1; k < DB_CANDIDATES.length; k++) {
+            dbIndex = (startIdx + k) % DB_CANDIDATES.length;
+            try {
+                const out = await fsRequestOnce(method, path, opts);
+                lsSet('tele_dbid', DB_CANDIDATES[dbIndex]);
+                return out;
+            } catch (e) { if (!isDbProblem(e)) { dbIndex = startIdx; throw e; } }
+        }
+        dbIndex = startIdx;
+        throw first;
+    }
+}
+
+const putDoc = (id, fields) => fsRequest('PATCH', docPath(id), { body: { fields } });
+const mergeDoc = (id, field, value) => fsRequest('PATCH', docPath(id), { body: { fields: { [field]: value } }, query: { 'updateMask.fieldPaths': field } });
+const removeDoc = (id) => fsRequest('DELETE', docPath(id), { timeout: 20000 });
+const toEntry = (d) => {
+    let id = d.name.split('/').pop();
+    if (/%[0-9A-Fa-f]{2}/.test(id)) { try { id = decodeURIComponent(id); } catch (e) {} }
+    return { id, fields: d.fields || {} };
+};
+
+async function listViaQuery() {
+    const out = []; let last = null;
+    for (;;) {
+        const q = { from: [{ collectionId: 'groups' }], orderBy: [{ field: { fieldPath: '__name__' }, direction: 'ASCENDING' }], limit: 10 };
+        if (last) q.startAt = { values: [{ referenceValue: last }], before: false };
+        const arr = await fsRequest('POST', `users/${window.currentUserUid}:runQuery`, { body: { structuredQuery: q } });
+        const docs = (Array.isArray(arr) ? arr : []).filter((x) => x.document).map((x) => x.document);
+        docs.forEach((d) => out.push(toEntry(d)));
+        if (docs.length < 10) break;
+        last = docs[docs.length - 1].name;
+    }
+    return out;
+}
+
+const cacheKey = () => `tele_cache_v2_${window.currentUserUid}`;
+
+function setStatus(text, kind) {
+    const el = $('cloud-sync-status');
+    el.classList.remove('hidden', 'ok', 'warn', 'err');
+    el.classList.add(kind);
+    el.textContent = text;
+}
+
+function saveCache() {
+    lsSet(cacheKey(), JSON.stringify({ groups: window.savedGroups, meta: window.groupMeta, unsynced: window.unsynced }));
+}
+
+function splitIntoChunks(text) {
+    const parts = []; let i = 0;
+    while (i < text.length) {
+        let end = Math.min(i + CHUNK_SIZE, text.length);
+        if (end < text.length) { const c = text.charCodeAt(end - 1); if (c >= 0xD800 && c <= 0xDBFF) end--; }
+        parts.push(text.slice(i, end)); i = end;
+    }
+    if (parts.length === 0) parts.push('');
+    return parts;
+}
+
+async function writeGroupToCloud(name, text) {
+    const existing = window.groupMeta[name];
+    const id = existing ? existing.id : newDocId();
+    const parts = splitIntoChunks(text);
+    for (let i = 0; i < parts.length; i += 4) {
+        await Promise.all(parts.slice(i, i + 4).map((p, k) => putDoc(`${id}__c${i + k}`, { chunkOf: fsStr(id), idx: fsInt(i + k), data: fsStr(p) })));
+    }
+    await putDoc(id, { name: fsStr(name), chunks: fsInt(parts.length), size: fsInt(text.length), updatedAt: fsInt(Date.now()) });
+    const oldCount = existing ? (existing.chunks || 0) : 0;
+    for (let i = parts.length; i < oldCount; i++) { try { await removeDoc(`${id}__c${i}`); } catch (e) {} }
+    window.groupMeta[name] = { id, chunks: parts.length };
+}
+
+async function deleteGroupFromCloud(name) {
+    const m = window.groupMeta[name];
+    if (!m) return;
+    await removeDoc(m.id);
+    for (let i = 0; i < (m.chunks || 0); i++) { try { await removeDoc(`${m.id}__c${i}`); } catch (e) {} }
+}
+
+async function syncGroup(name) {
+    setStatus('☁️ Saving...', 'warn');
+    try {
+        await writeGroupToCloud(name, window.savedGroups[name]);
+        delete window.unsynced[name]; window.cloudOk = true;
+        saveCache(); renderSidebar(); updateStatusLine();
+    } catch (err) {
+        window.unsynced[name] = true; window.cloudOk = false;
+        saveCache(); renderSidebar(); updateStatusLine();
+        throw err;
+    }
+}
+
+window.retrySync = async () => {
+    if (!window.currentUserUid) {
+        window.handleCloudAuthBtn();
+        return;
+    }
+    const names = Object.keys(window.unsynced);
+    if (names.length === 0) { if (window.cloudOk === false) await fetchGroupsFromCloud(); return; }
+    let ok = 0;
+    for (const n of names) { try { await syncGroup(n); ok++; } catch (e) {} }
+    if (ok === names.length) toast('All playlists synced to cloud ✅', 'ok');
+    else toast('Some playlists failed to sync. Please check your internet.', 'err');
+};
+
+function updateStatusLine() {
+    if (Object.keys(window.savedGroups).length === 0) return;
+    if (!window.currentUserUid) {
+        setStatus('💾 Saved locally · Cloud Sync optional', 'ok');
+        return;
+    }
+    const n = Object.keys(window.unsynced).length;
+    if (n > 0) setStatus(`⚠️ ${n} unsynced playlist(s) · tap to retry`, 'warn');
+    else if (window.cloudOk === false) setStatus('⚠️ Offline · showing local copy', 'err');
+    else setStatus('☁️ Saved to cloud', 'ok');
+}
+
+async function fetchGroupsFromCloud() {
+    try {
+        const cached = JSON.parse(lsGet(cacheKey()) || 'null');
+        if (cached && cached.groups) {
+            window.savedGroups = cached.groups; window.groupMeta = cached.meta || {}; window.unsynced = cached.unsynced || {};
+            updateUIWithGroups();
+        }
+    } catch (e) {}
+
+    try {
+        const docs = await listViaQuery();
+        const metas = {}; const chunks = {};
+        docs.forEach((d) => {
+            const f = d.fields;
+            if (f.chunkOf) {
+                const owner = f.chunkOf.stringValue;
+                (chunks[owner] = chunks[owner] || []).push({ idx: Number(f.idx ? f.idx.integerValue : 0), data: f.data ? (f.data.stringValue || '') : '' });
+            } else {
+                metas[d.id] = { name: f.name ? f.name.stringValue : undefined, chunks: f.chunks ? Number(f.chunks.integerValue) : 0, rawData: f.rawData ? (f.rawData.stringValue || '') : undefined };
+            }
+        });
+
+        const groups = {}; const meta = {};
+        for (const [id, m] of Object.entries(metas)) {
+            const name = m.name || id;
+            groups[name] = typeof m.rawData === 'string' ? m.rawData : (chunks[id] || []).sort((a, b) => a.idx - b.idx).map((c) => c.data).join('');
+            meta[name] = { id, chunks: m.chunks || 0 };
+        }
+
+        for (const name of Object.keys(window.unsynced)) {
+            if (has(window.savedGroups, name)) {
+                groups[name] = window.savedGroups[name];
+                if (!meta[name] && window.groupMeta[name]) meta[name] = window.groupMeta[name];
+            } else delete window.unsynced[name];
+        }
+
+        window.savedGroups = groups; window.groupMeta = meta; window.cloudOk = true;
+        saveCache(); updateUIWithGroups();
+    } catch (error) {
+        window.cloudOk = false; updateUIWithGroups();
+    }
+}
+
+function renderEmpty() {
+    const setupNeeded = !window.tgStatus || !window.tgStatus.ready;
+    $('grid-container').innerHTML = `
+        <div class="empty">
+            <div class="big-orb">${UI.book}</div>
+            <h3>Your library is empty</h3>
+            <p>${setupNeeded
+                ? 'To get started, connect your Telegram account in Telegram Setup, then extract videos or upload a .txt playlist.'
+                : 'Telegram is connected ✅ Paste group links in Extract Videos or upload a .txt file to start watching!'}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px">
+                ${setupNeeded ? `<button class="btn-primary" style="width:auto;padding:13px 24px" onclick="window.openSetup()">🔑 Telegram Setup</button>` : ''}
+                <button class="btn-primary" style="width:auto;padding:13px 24px" onclick="window.openExtractor()">⚡ Extract Videos</button>
+                <button class="btn-soft" onclick="document.getElementById('file-upload').click()">📂 Upload .txt</button>
+            </div>
+        </div>`;
+}
+
+function updateUIWithGroups() {
+    const count = Object.keys(window.savedGroups).length;
+    if (count > 0) {
+        $('file-name').innerText = `${count} subject${count > 1 ? 's' : ''} added`;
+        $('clear-btn').classList.remove('hidden');
+        parseAllGroups(); updateStatusLine();
+    } else {
+        window.globalTree = { _subfolders: {}, _videos: [], _name: "Home", _path: ["Home"] };
+        window.videoIndex = {};
+        window.currentPath = ["Home"];
+        $('file-name').innerText = "Add Groups";
+        $('clear-btn').classList.add('hidden');
+        $('cloud-sync-status').classList.add('hidden');
+        $('sidebar-folders').innerHTML = '';
+        renderSidebar();
+        if (!window.activeSpecialView) {
+            $('home-extra').innerHTML = '';
+            $('breadcrumbs').innerHTML = `<button class="crumb current">${UI.home}Home</button>`;
+            $('page-title').innerText = 'Home';
+            $('page-title').classList.add('is-home');
+            renderEmpty();
+        }
+    }
+}
+
+// ---------------------------------------------------------------
+// FILE UPLOAD + IMPORT + EXTRACTOR + TELEGRAM SETUP
+// ---------------------------------------------------------------
+async function importGroupText(defaultName, text) {
+    const cleanText = String(text || '').replace(/^\uFEFF/, '');
+    const validLines = cleanText.split(/\r?\n/).filter((l) => LINE_LINK_RE.test(l)).length;
+    if (validLines === 0) {
+        toast(`No video links found in "${defaultName}"`, 'err');
+        return false;
+    }
+
+    const finalName = await window.showModal({ title: "Playlist Name", desc: `Found ${validLines} lectures. What would you like to name this playlist?`, showInput: true, inputValue: defaultName, confirmText: "Save" });
+    if (!finalName || finalName.trim() === "") return false;
+    const safeName = finalName.trim();
+
+    if (has(window.savedGroups, safeName)) {
+        const confirmReplace = await window.showModal({ title: "Replace playlist?", desc: `"${safeName}" already exists. Replace the existing playlist?`, confirmText: "Replace", isDanger: true });
+        if (!confirmReplace) return false;
+    }
+
+    window.savedGroups[safeName] = cleanText;
+    window.currentPath = ["Home", safeName];
+
+    if (window.currentUserUid) {
+        window.unsynced[safeName] = true;
+        saveCache();
+        updateUIWithGroups();
+        window.navigateTo(["Home", safeName]);
+        try {
+            await syncGroup(safeName);
+            return true;
+        } catch (err) {
+            toast(`"${safeName}" saved locally only. Cloud sync failed — tap status to retry.`, 'err');
+            return false;
+        }
+    } else {
+        await saveLocalLibrary();
+        updateUIWithGroups();
+        window.navigateTo(["Home", safeName]);
+        toast(`"${safeName}" saved ✅`, 'ok');
+        return true;
+    }
+}
+
+$('file-upload').addEventListener('change', async function (e) {
+    const input = e.target; const files = Array.from(input.files || []);
+    if (files.length === 0) { input.value = ""; return; }
+
+    let saved = 0;
+    try {
+        for (const file of files) {
+            const defaultName = file.name.replace(/\.txt$/i, '').trim() || 'Playlist';
+            let text;
+            try { text = await file.text(); } catch (err) { toast(`Could not read "${file.name}"`, 'err'); continue; }
+            if (await importGroupText(defaultName, text)) saved++;
+        }
+    } finally { input.value = ""; }
+    if (saved > 0 && window.currentUserUid) toast(`${saved} playlist(s) saved to cloud ✅`, 'ok');
+});
+
+function showSpecialView(viewName, title) {
+    window.activeSpecialView = viewName;
+    $('home-extra').classList.add('hidden');
+    $('grid-container').classList.add('hidden');
+    $('extractor-view').classList.toggle('hidden', viewName !== 'extractor');
+    $('setup-view').classList.toggle('hidden', viewName !== 'setup');
+    $('sb-extractor-btn').classList.toggle('active', viewName === 'extractor');
+    $('sb-setup-btn').classList.toggle('active', viewName === 'setup');
+    $('breadcrumbs').innerHTML = `
+        <button class="crumb" onclick="window.goHome()">${UI.home}Home</button>
+        <span class="crumb-sep">›</span>
+        <button class="crumb current">${esc(title)}</button>`;
+    $('page-title').innerText = title;
+    $('page-title').classList.remove('is-home');
+    renderSidebar();
+    if (isMobile()) window.closeSidebar();
+    const sc = $('main-scroll-area'); if (sc) sc.scrollTop = 0;
+}
+
+window.openExtractor = () => showSpecialView('extractor', 'Video Extractor');
+window.openSetup = () => {
+    showSpecialView('setup', 'Telegram Setup');
+    window.checkTelegramStatus(false);
+};
+
+window.switchSetupTab = (tab) => {
+    const isDirect = tab === 'direct';
+    $('setup-tab-direct').classList.toggle('hidden', !isDirect);
+    $('setup-tab-otp').classList.toggle('hidden', isDirect);
+    $('tab-btn-direct').classList.toggle('active', isDirect);
+    $('tab-btn-otp').classList.toggle('active', !isDirect);
+    $('setup-msg').classList.add('hidden');
+};
+
+function setSetupMessage(msg, kind) {
+    const el = $('setup-msg');
+    el.classList.remove('hidden', 'ok', 'err', 'warn');
+    if (kind) el.classList.add(kind);
+    el.textContent = msg;
+}
+
+function applyTelegramStatusUI(data) {
+    window.tgStatus = data;
+    const dot = $('tg-conn-dot');
+    const lbl = $('tg-conn-label');
+    const banner = $('setup-conn-banner');
+
+    dot.classList.remove('ok', 'err');
+    banner.classList.remove('ok', 'err', 'warn');
+
+    if (data.apiId) {
+        if (!$('setup-api-id').value) $('setup-api-id').value = data.apiId;
+        if (!$('otp-api-id').value) $('otp-api-id').value = data.apiId;
+    }
+
+    if (data.ready) {
+        dot.classList.add('ok');
+        lbl.textContent = 'Telegram Ready';
+        const who = data.user ? `${data.user.firstName}${data.user.username ? ' (@' + data.user.username + ')' : ''}` : 'Connected';
+        banner.classList.add('ok');
+        banner.textContent = `🟢 Connected: ${who} — You are ready to extract and stream videos!`;
+        $('setup-disconnect-btn').classList.remove('hidden');
+        $('setup-go-ext-btn').classList.remove('hidden');
+    } else if (data.connecting) {
+        lbl.textContent = 'Connecting...';
+        banner.classList.add('warn');
+        banner.textContent = '⏳ Connecting to Telegram...';
+    } else {
+        dot.classList.add('err');
+        lbl.textContent = 'Telegram Setup';
+        banner.classList.add(data.lastError ? 'err' : 'warn');
+        banner.textContent = data.lastError
+            ? `🔴 ${data.lastError}`
+            : '🟡 Telegram is not connected yet. Sign in with your API keys & Mobile Number + OTP below, or paste an existing Session String.';
+        $('setup-disconnect-btn').classList.add('hidden');
+        $('setup-go-ext-btn').classList.add('hidden');
+    }
+
+    if (Object.keys(window.savedGroups).length === 0 && !window.activeSpecialView) {
+        renderEmpty();
+    }
+}
+
+window.checkTelegramStatus = async (autoOpenIfNeeded = true) => {
+    try {
+        const res = await fetch(`${SERVER_URL}/api/telegram/status`);
+        if (!res.ok) return;
+        const data = await res.json();
+        applyTelegramStatusUI(data);
+        if (data.connecting) {
+            setTimeout(() => window.checkTelegramStatus(autoOpenIfNeeded), 1500);
+            return;
+        }
+        if (autoOpenIfNeeded && data.needsSetup && (Object.keys(window.savedGroups).length === 0 || data.lastError)) {
+            showSpecialView('setup', 'Telegram Setup');
+        }
+    } catch (e) {
+        const banner = $('setup-conn-banner');
+        if (banner) {
+            banner.classList.remove('ok', 'warn');
+            banner.classList.add('err');
+            banner.textContent = '❌ Local server appears offline. Please start start.bat first.';
+        }
+    }
+};
+
+window.connectWithSession = async () => {
+    const apiId = $('setup-api-id').value.trim();
+    const apiHash = $('setup-api-hash').value.trim();
+    const sessionString = $('setup-session-str').value.trim();
+    const btn = $('setup-connect-btn');
+
+    if (!apiId || !apiHash || !sessionString) {
+        setSetupMessage('❌ Please enter API ID, API Hash, and Session String.', 'err');
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Connecting... ⏳';
+    setSetupMessage('⏳ Verifying credentials with Telegram...', 'warn');
+
+    try {
+        const res = await fetch(`${SERVER_URL}/api/telegram/connect`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ apiId, apiHash, sessionString }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+            setSetupMessage(`❌ ${data.error || 'Could not connect.'}`, 'err');
+            return;
+        }
+        setSetupMessage('✅ Telegram connected and saved to .env! You can now open Video Extractor.', 'ok');
+        toast('Telegram connected ✅', 'ok');
+        $('setup-session-str').value = '';
+        await window.checkTelegramStatus(false);
+    } catch (e) {
+        setSetupMessage('❌ Could not reach local server. Check if start.bat is running.', 'err');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Save & Connect';
+    }
+};
+
+window.sendTelegramOtp = async () => {
+    const apiId = $('otp-api-id').value.trim();
+    const apiHash = $('otp-api-hash').value.trim();
+    const phoneNumber = $('otp-phone').value.trim();
+    const btn = $('otp-send-btn');
+
+    if (!apiId || !apiHash || !phoneNumber) {
+        setSetupMessage('❌ Please enter API ID, API Hash, and Phone Number (e.g. +91...).', 'err');
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending OTP... ⏳';
+    setSetupMessage('⏳ Sending OTP via Telegram...', 'warn');
+    $('otp-session-box').classList.add('hidden');
+
+    try {
+        const res = await fetch(`${SERVER_URL}/api/telegram/send-code`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ apiId, apiHash, phoneNumber }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+            setSetupMessage(`❌ ${data.error || 'Could not send OTP.'}`, 'err');
+            return;
+        }
+        $('otp-verify-box').classList.remove('hidden');
+        setSetupMessage(
+            data.isCodeViaApp
+                ? '📩 OTP sent to your Telegram app! Enter the code below and click Verify.'
+                : '📩 OTP has been sent! Enter the code below and click Verify.',
+            'ok'
+        );
+    } catch (e) {
+        setSetupMessage('❌ Server error. Make sure start.bat is running.', 'err');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '📩 Send OTP';
+    }
+};
+
+window.verifyTelegramOtp = async () => {
+    const phoneCode = $('otp-code').value.trim();
+    const password = $('otp-password').value;
+    const btn = $('otp-verify-btn');
+
+    btn.disabled = true;
+    btn.textContent = 'Verifying... ⏳';
+
+    try {
+        const res = await fetch(`${SERVER_URL}/api/telegram/verify-code`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phoneCode, password }),
+        });
+        const data = await res.json();
+
+        if (data.needsPassword && !data.success) {
+            setSetupMessage(`🔐 ${data.message || data.error || 'Please enter your 2FA Password and click Verify again.'}`, 'warn');
+            $('otp-password').focus();
+            return;
+        }
+
+        if (!res.ok || !data.success) {
+            setSetupMessage(`❌ ${data.error || 'OTP verification failed.'}`, 'err');
+            return;
+        }
+
+        if (data.sessionString) {
+            $('otp-session-out').value = data.sessionString;
+            $('otp-session-box').classList.remove('hidden');
+        }
+        $('otp-code').value = '';
+        $('otp-password').value = '';
+        setSetupMessage('✅ Login successful! Session saved to .env and server is ready.', 'ok');
+        toast('Telegram logged in ✅', 'ok');
+        await window.checkTelegramStatus(false);
+    } catch (e) {
+        setSetupMessage('❌ Could not reach local server.', 'err');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '✅ Verify & Connect';
+    }
+};
+
+window.disconnectTelegram = async () => {
+    const ok = await window.showModal({
+        title: 'Disconnect Telegram?',
+        desc: 'This clears the saved session from .env so you can sign in with a different account or safely share this folder.',
+        confirmText: 'Disconnect',
+        isDanger: true,
+    });
+    if (!ok) return;
+    try {
+        await fetch(`${SERVER_URL}/api/telegram/logout`, { method: 'POST' });
+        setSetupMessage('🔌 Session cleared. You can connect a new account anytime.', 'warn');
+        await window.checkTelegramStatus(false);
+    } catch (e) {
+        setSetupMessage('❌ Disconnect failed.', 'err');
+    }
+};
+
+window.resetAllData = async () => {
+    const ok = await window.showModal({
+        title: 'Reset App to Fresh State?',
+        desc: 'This will remove your saved Telegram session (.env), local playlists (library.json), and browser watch history from this computer.',
+        confirmText: 'Reset Everything',
+        isDanger: true,
+    });
+    if (!ok) return;
+    try {
+        await fetch(`${SERVER_URL}/api/app/reset`, { method: 'POST' });
+        try { localStorage.clear(); } catch (_) {}
+        window.location.reload();
+    } catch (e) {
+        setSetupMessage('❌ Could not reset server data. Check if start.bat is running.', 'err');
+    }
+};
+
+function setExtractorStatus(msg, kind, loading = false) {
+    const el = $('ext-status');
+    el.classList.remove('hidden', 'ok', 'err', 'warn');
+    if (kind) el.classList.add(kind);
+    el.innerHTML = (loading ? '<span class="mini-spin"></span>' : '') + `<span>${esc(msg)}</span>`;
+}
+
+function triggerTxtDownload(filename, content) {
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename.endsWith('.txt') ? filename : `${filename}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+window.runExtractor = async () => {
+    const firstEl = $('ext-first-link');
+    const lastEl = $('ext-last-link');
+    const idxEl = $('ext-index-link');
+    const firstLink = firstEl.value.trim();
+    const lastLink = lastEl.value.trim();
+    const customName = $('ext-batch-name').value.trim();
+    const indexLink = idxEl.value.trim();
+    const groupBySubject = $('ext-group-subject').checked;
+    const btn = $('ext-run-btn');
+    const btnSpin = $('ext-btn-spin');
+    const btnIco = $('ext-btn-ico');
+    const btnLabel = btn.querySelector('span:last-child');
+
+    firstEl.classList.remove('field-err');
+    lastEl.classList.remove('field-err');
+    idxEl.classList.remove('field-err');
+
+    const match1 = firstLink.match(INPUT_LINK_RE);
+    const match2 = lastLink.match(INPUT_LINK_RE);
+
+    if (!firstLink || !lastLink) {
+        if (!firstLink) firstEl.classList.add('field-err');
+        if (!lastLink) lastEl.classList.add('field-err');
+        setExtractorStatus('❌ Please paste both First Video Link and Last Video Link in the top two fields.', 'err');
+        toast('Paste First & Last Video Link first', 'err');
+        (!firstLink ? firstEl : lastEl).focus();
+        return;
+    }
+
+    if (!match1 || !match2 || match1[1].toLowerCase() !== match2[1].toLowerCase()) {
+        if (!match1) firstEl.classList.add('field-err');
+        if (!match2) lastEl.classList.add('field-err');
+        if (match1 && match2) { firstEl.classList.add('field-err'); lastEl.classList.add('field-err'); }
+        setExtractorStatus('❌ Both links must be valid and belong to the same Telegram group or channel.', 'err');
+        toast('Invalid or mismatched Telegram links', 'err');
+        return;
+    }
+
+    let indexIdParam = '';
+    if (indexLink) {
+        const idxMatch = indexLink.match(INPUT_LINK_RE);
+        if (!idxMatch) {
+            idxEl.classList.add('field-err');
+            setExtractorStatus('❌ Invalid Index Message Link (or leave it blank).', 'err');
+            toast('Invalid Index Message Link', 'err');
+            idxEl.focus();
+            return;
+        }
+        indexIdParam = `&indexId=${encodeURIComponent(idxMatch[2])}`;
+    }
+
+    const chatId = match1[1];
+    const startId = Math.min(parseInt(match1[2], 10), parseInt(match2[2], 10));
+    const endId = Math.max(parseInt(match1[2], 10), parseInt(match2[2], 10));
+    const safeFileBase = (customName || `Batch_Videos_${chatId}`).replace(/[\\/:*?"<>|]+/g, '_');
+
+    btn.disabled = true;
+    btnSpin.classList.remove('hidden');
+    btnIco.classList.add('hidden');
+    btnLabel.textContent = 'Extracting... Please wait';
+    setExtractorStatus(`Scanning messages ${startId} to ${endId}... Please wait (large ranges can take 10–30s).`, 'warn', true);
+    $('ext-result').classList.add('hidden');
+    $('ext-breakdown').classList.add('hidden');
+    $('ext-breakdown').innerHTML = '';
+
+    try {
+        const url = `${SERVER_URL}/extract-videos?chatId=${encodeURIComponent(chatId)}&start=${startId}&end=${endId}&groupBySubject=${groupBySubject ? '1' : '0'}${indexIdParam}`;
+        const response = await fetch(url);
+        const result = await response.json();
+
+        if (!response.ok) {
+            setExtractorStatus(`❌ ${result.error || 'Server error occurred.'}`, 'err');
+            toast(result.error || 'Extraction failed', 'err');
+            return;
+        }
+
+        if (result.success && result.data && result.data.trim() !== '') {
+            window.lastExtracted = {
+                chatId,
+                name: customName || `Batch_${chatId}`,
+                filename: `${safeFileBase}.txt`,
+                count: result.count,
+                data: result.data
+            };
+            triggerTxtDownload(window.lastExtracted.filename, result.data);
+            $('ext-result-title').textContent = `✅ ${result.count} Videos Extracted`;
+
+            const entries = Object.entries(result.breakdown || {});
+            if (entries.length > 0) {
+                $('ext-breakdown').innerHTML = entries
+                    .map(([sub, cnt]) => `<span class="chip">${UI.folder}<b>${esc(sub)}</b> · ${cnt}</span>`)
+                    .join('');
+                $('ext-breakdown').classList.remove('hidden');
+            }
+
+            $('ext-preview').value = result.data;
+            $('ext-result').classList.remove('hidden');
+            setExtractorStatus(`✅ Success! Extracted ${result.count} videos and downloaded "${window.lastExtracted.filename}". Upload it or click "Add to Library & Watch"!`, 'ok');
+            toast(`Extracted ${result.count} videos to .txt ✅`, 'ok');
+        } else {
+            setExtractorStatus('⚠️ No videos found in this link range.', 'warn');
+            toast('No videos found in this range', 'warn');
+        }
+    } catch (error) {
+        setExtractorStatus('❌ Could not connect to local server. Check if start.bat is running.', 'err');
+        toast('Local server offline — check start.bat', 'err');
+    } finally {
+        btn.disabled = false;
+        btnSpin.classList.add('hidden');
+        btnIco.classList.remove('hidden');
+        btnLabel.textContent = 'Extract & Download .txt';
+    }
+};
+
+window.downloadExtractedTxt = () => {
+    if (!window.lastExtracted) return;
+    triggerTxtDownload(window.lastExtracted.filename, window.lastExtracted.data);
+};
+
+window.addExtractedToLibrary = async () => {
+    if (!window.lastExtracted) return;
+    const ok = await importGroupText(window.lastExtracted.name, window.lastExtracted.data);
+    if (ok && window.currentUserUid) toast('Added to library and synced to cloud ✅', 'ok');
+};
+
+window.clearAllGroups = async () => {
+    const confirmDelete = await window.showModal({ title: "Clear entire library?", desc: "All playlists will be permanently deleted.", confirmText: "Delete All", isDanger: true });
+    if (!confirmDelete) return;
+
+    if (window.currentUserUid) {
+        let ok = true;
+        try { for (const name of Object.keys(window.savedGroups)) { await deleteGroupFromCloud(name); } } catch (err) { ok = false; }
+        if (ok) {
+            window.savedGroups = {}; window.groupMeta = {}; window.unsynced = {};
+            try { localStorage.removeItem(cacheKey()); } catch (e) {}
+            updateUIWithGroups();
+            toast('Library cleared', 'ok');
+        } else { toast('Delete failed. Check your internet connection.', 'err'); await fetchGroupsFromCloud(); }
+    } else {
+        window.savedGroups = {}; window.groupMeta = {}; window.unsynced = {};
+        await saveLocalLibrary();
+        updateUIWithGroups();
+        toast('Library cleared', 'ok');
+    }
+};
+
+// ---------------------------------------------------------------
+// PARSE + TREE
+// ---------------------------------------------------------------
+function parseAllGroups() {
+    window.globalTree = { _subfolders: {}, _videos: [], _name: "Home", _path: ["Home"] };
+    window.videoIndex = {};
+    for (const [groupName, text] of Object.entries(window.savedGroups)) {
+        if (!window.globalTree._subfolders[groupName]) { window.globalTree._subfolders[groupName] = { _subfolders: {}, _videos: [], _name: groupName, _path: ["Home", groupName] }; }
+        const groupNode = window.globalTree._subfolders[groupName];
+
+        String(text || '').split(/\r?\n/).forEach((rawLine) => {
+            const line = rawLine.trim(); if (!line) return;
+            const match = line.match(LINE_LINK_RE); if (!match) return;
+            let pathStr = match[1].trim(); if (pathStr.endsWith('-')) pathStr = pathStr.slice(0, -1).trim();
+            const chatId = match[2], messageId = match[3];
+            const parts = pathStr.split('→').map((p) => p.trim());
+            const title = parts.pop() || "Video";
+
+            let current = groupNode; let buildingPath = ["Home", groupName];
+            parts.forEach((part) => {
+                buildingPath.push(part);
+                if (!current._subfolders[part]) { current._subfolders[part] = { _subfolders: {}, _videos: [], _name: part, _path: [...buildingPath] }; }
+                current = current._subfolders[part];
+            });
+            const id = `${chatId}_${messageId}`;
+            current._videos.push({ title, chatId, messageId, id });
+            window.videoIndex[id] = { path: [...buildingPath], i: current._videos.length - 1 };
+        });
+    }
+    renderSidebar();
+    if (!window.activeSpecialView) {
+        window.navigateTo(getNodeByPath(window.currentPath) ? window.currentPath : ["Home"]);
+    }
+}
+
+function getNodeByPath(pathArr) {
+    let current = window.globalTree;
+    for (let i = 1; i < pathArr.length; i++) {
+        if (current._subfolders[pathArr[i]]) current = current._subfolders[pathArr[i]];
+        else return null;
+    }
+    return current;
+}
+
+function countVideos(node) {
+    let n = node._videos.length;
+    for (const k of Object.values(node._subfolders)) n += countVideos(k);
+    return n;
+}
+function collectIds(node, out = []) {
+    node._videos.forEach((v) => out.push(v.id));
+    for (const k of Object.values(node._subfolders)) collectIds(k, out);
+    return out;
+}
+function firstVideo(node) {
+    if (node._videos.length) return node._videos[0];
+    for (const k of Object.values(node._subfolders)) { const v = firstVideo(k); if (v) return v; }
+    return null;
+}
+
+function progressMap() {
+    const m = {};
+    try {
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('vid_')) {
+                const v = JSON.parse(localStorage.getItem(k));
+                if (v && v.duration > 0) m[k.slice(4)] = { time: v.time || 0, duration: v.duration, ts: v.ts || 0, pct: Math.min(100, ((v.time || 0) / v.duration) * 100) };
+            }
+        }
+    } catch (e) {}
+    return m;
+}
+
+// ---------------------------------------------------------------
+// SIDEBAR RENDER + RENAME / DELETE
+// ---------------------------------------------------------------
+function renderSidebar() {
+    const active = window.activeSpecialView ? null : window.currentPath[1];
+    const atHome = !window.activeSpecialView && window.currentPath.length === 1;
+    let html = `
+        <div class="sb-item ${atHome ? 'active' : ''}" title="Home">
+            <button class="sb-main" onclick="window.goHome()">
+                <span class="sb-folder c0">${UI.home}</span>
+                <span class="sb-label sb-text"><b>Home</b><small>All subjects</small></span>
+            </button>
+        </div>`;
+    Object.keys(window.globalTree._subfolders).forEach((name, i) => {
+        const n = esc(name);
+        const cnt = countVideos(window.globalTree._subfolders[name]);
+        html += `
+        <div class="sb-item ${name === active ? 'active' : ''}" title="${n}">
+            <button class="sb-main" data-name="${n}" onclick="window.sidebarNav(this.dataset.name)">
+                <span class="sb-folder c${i % 6}">${UI.folder}</span>
+                <span class="sb-label sb-text"><b>${n}</b><small>${cnt} lectures</small></span>
+            </button>
+            <div class="sb-label sb-actions">
+                ${window.unsynced[name] ? `<button class="mini-btn" style="color:var(--warn)" onclick="window.retrySync()" title="Not synced to cloud - tap to retry">⚠</button>` : ''}
+                <button class="mini-btn" data-name="${n}" onclick="window.renameGroup(this.dataset.name)" title="Rename">${UI.edit}</button>
+                <button class="mini-btn del" data-name="${n}" onclick="window.deleteGroup(this.dataset.name)" title="Delete">${UI.trash}</button>
+            </div>
+        </div>`;
+    });
+    $('sidebar-folders').innerHTML = html;
+}
+
+window.deleteGroup = async (groupName) => {
+    const confirmDelete = await window.showModal({ title: "Delete playlist?", desc: `"${groupName}" will be permanently removed.`, confirmText: "Delete", isDanger: true });
+    if (!confirmDelete) return;
+    if (window.currentUserUid) {
+        try {
+            await deleteGroupFromCloud(groupName);
+            delete window.savedGroups[groupName]; delete window.groupMeta[groupName]; delete window.unsynced[groupName];
+            saveCache(); if (window.currentPath[1] === groupName) window.currentPath = ["Home"];
+            updateUIWithGroups();
+            toast('Playlist deleted', 'ok');
+        } catch (err) { toast('Delete failed. Please check your internet connection.', 'err'); }
+    } else {
+        delete window.savedGroups[groupName];
+        await saveLocalLibrary();
+        if (window.currentPath[1] === groupName) window.currentPath = ["Home"];
+        updateUIWithGroups();
+        toast('Playlist deleted', 'ok');
+    }
+};
+
+window.renameGroup = async (oldName) => {
+    const newName = await window.showModal({ title: "Rename playlist", desc: `Enter a new name for "${oldName}":`, showInput: true, inputValue: oldName, confirmText: "Save" });
+    if (newName === null) return;
+    const clean = newName.trim();
+    if (clean === "" || clean === oldName) return;
+    if (has(window.savedGroups, clean)) { toast('A playlist with this name already exists', 'err'); return; }
+
+    if (window.currentUserUid) {
+        const m = window.groupMeta[oldName];
+        if (!m && !window.unsynced[oldName]) { toast('Playlist not found in cloud. Please refresh the page.', 'err'); return; }
+        try {
+            if (m) await mergeDoc(m.id, 'name', fsStr(clean));
+            window.savedGroups[clean] = window.savedGroups[oldName];
+            if (m) window.groupMeta[clean] = m;
+            if (window.unsynced[oldName]) window.unsynced[clean] = true;
+            delete window.savedGroups[oldName]; delete window.groupMeta[oldName]; delete window.unsynced[oldName];
+            saveCache();
+            window.currentPath = window.currentPath.map((p, i) => (i === 1 && p === oldName ? clean : p));
+            updateUIWithGroups();
+            toast('Renamed successfully ✅', 'ok');
+        } catch (err) { toast('Rename failed. Please check your internet connection.', 'err'); }
+    } else {
+        window.savedGroups[clean] = window.savedGroups[oldName];
+        delete window.savedGroups[oldName];
+        await saveLocalLibrary();
+        window.currentPath = window.currentPath.map((p, i) => (i === 1 && p === oldName ? clean : p));
+        updateUIWithGroups();
+        toast('Renamed successfully ✅', 'ok');
+    }
+};
+
+// ---------------------------------------------------------------
+// THUMBNAILS  (/thumb endpoint, lazy + queue + cache)
+// ---------------------------------------------------------------
+const thumbStore = new Map();     // key -> { state, url, duration }
+const thumbWaiters = new Map();
+const thumbQueue = [];
+let thumbActive = 0;
+
+function requestThumb(chatId, msgId, cb) {
+    const key = `${chatId}_${msgId}`;
+    const hit = thumbStore.get(key);
+    if (hit) { cb(hit); return; }
+    if (thumbWaiters.has(key)) { thumbWaiters.get(key).push(cb); return; }
+    thumbWaiters.set(key, [cb]);
+    thumbQueue.push({ key, chatId, msgId });
+    pumpThumbs();
+}
+function pumpThumbs() {
+    while (thumbActive < 4 && thumbQueue.length) {
+        const job = thumbQueue.shift();
+        thumbActive++;
+        fetchThumb(job).finally(() => { thumbActive--; pumpThumbs(); });
+    }
+}
+async function fetchThumb({ key, chatId, msgId }) {
+    let result = { state: 'err', url: null, duration: 0 };
+    try {
+        const res = await fetch(`${SERVER_URL}/thumb/${chatId}/${msgId}`);
+        const duration = parseFloat(res.headers.get('X-Video-Duration') || '0') || 0;
+        if (res.ok) { const blob = await res.blob(); result = { state: 'ok', url: URL.createObjectURL(blob), duration }; }
+        else result = { state: res.status === 404 ? 'none' : 'err', url: null, duration };
+    } catch (e) { /* server offline — retry later */ }
+    if (result.state !== 'err') thumbStore.set(key, result);
+    (thumbWaiters.get(key) || []).forEach((cb) => cb(result));
+    thumbWaiters.delete(key);
+}
+function applyThumb(el, res) {
+    if (res.state === 'ok') {
+        const img = el.querySelector('img');
+        if (img) { img.onload = () => el.classList.add('has-img'); img.src = res.url; }
+    }
+    const d = el.querySelector('.dur');
+    if (d && res.duration > 0 && !el.classList.contains('is-folder')) d.textContent = formatTime(Math.round(res.duration));
+}
+const thumbObserver = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        thumbObserver.unobserve(en.target);
+        const el = en.target;
+        requestThumb(el.dataset.chat, el.dataset.msg, (res) => applyThumb(el, res));
+    });
+}, { rootMargin: '300px' }) : null;
+function observeThumbs(root) {
+    root.querySelectorAll('.th[data-chat]').forEach((el) => {
+        if (thumbObserver) thumbObserver.observe(el);
+        else requestThumb(el.dataset.chat, el.dataset.msg, (res) => applyThumb(el, res));
+    });
+}
+
+// ---------------------------------------------------------------
+// NAVIGATION + HOME + GRID
+// ---------------------------------------------------------------
+window.renderRoot = () => window.navigateTo(["Home"]);
+window.navigateTo = (pathArr) => {
+    const node = getNodeByPath(pathArr); if (!node) return;
+    window.activeSpecialView = null;
+    $('extractor-view').classList.add('hidden');
+    $('setup-view').classList.add('hidden');
+    $('home-extra').classList.remove('hidden');
+    $('grid-container').classList.remove('hidden');
+    $('sb-extractor-btn').classList.remove('active');
+    $('sb-setup-btn').classList.remove('active');
+    window.currentPath = pathArr;
+    window.filterText = ''; $('search-input').value = '';
+
+    let bc = '';
+    pathArr.forEach((step, idx) => {
+        const sub = esc(JSON.stringify(pathArr.slice(0, idx + 1)));
+        const last = idx === pathArr.length - 1;
+        bc += `<button class="crumb ${last ? 'current' : ''}" data-path="${sub}" onclick="window.navigateTo(JSON.parse(this.dataset.path))">${idx === 0 ? UI.home : ''}${esc(step)}</button>`;
+        if (!last) bc += `<span class="crumb-sep">›</span>`;
+    });
+    $('breadcrumbs').innerHTML = bc;
+    $('page-title').innerText = node._name;
+    $('page-title').classList.toggle('is-home', pathArr.length === 1);
+    renderSidebar();
+    refreshView();
+    const sc = $('main-scroll-area'); if (sc) sc.scrollTop = 0;
+};
+
+function refreshView() {
+    const node = getNodeByPath(window.currentPath);
+    if (!node) return;
+    renderHome();
+    renderGrid(node);
+}
+
+const MOTTOS = [
+    'What are we studying today? Let’s begin 🚀',
+    'Little by little every day adds up to big results 💪',
+    'One more lecture, then take a short break 😄',
+    'Consistency is what builds mastery 🏆',
+    'Focus closely and take great notes ✍️'
+];
+
+function renderHome() {
+    const box = $('home-extra');
+    const atRoot = window.currentPath.length === 1;
+    const ids = Object.keys(window.videoIndex);
+    if (!atRoot || window.filterText || ids.length === 0) { box.innerHTML = ''; return; }
+
+    const pm = progressMap();
+    let watched = 0; const cont = [];
+    ids.forEach((id) => {
+        const p = pm[id]; if (!p) return;
+        if (p.pct >= 97) watched++;
+        else if (p.time > 5) cont.push({ id, p });
+    });
+    cont.sort((a, b) => (b.p.ts || 0) - (a.p.ts || 0));
+
+    const subjects = Object.keys(window.globalTree._subfolders).length;
+    const pct = Math.round((watched / ids.length) * 100);
+    const h = new Date().getHours();
+    const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    const motto = MOTTOS[Math.floor(Date.now() / 86400000) % MOTTOS.length];
+
+    let html = `
+    <section class="hero">
+        <span class="blob b1"></span><span class="blob b2"></span>
+        <div class="hero-text">
+            <h1>${greet}, ${esc(PROFILE_NAME.split(' ')[0])} 👋</h1>
+            <p>${motto}</p>
+            <div class="hero-stats">
+                <span class="stat">${UI.layers}${subjects} subject${subjects > 1 ? 's' : ''}</span>
+                <span class="stat">${UI.film}${ids.length} lectures</span>
+                <span class="stat">${UI.check}${watched} complete</span>
+            </div>
+        </div>
+        <div class="ring-wrap"><div class="ring" style="--p:${pct}"><div>${pct}%</div></div><small>Study progress</small></div>
+    </section>`;
+
+    if (cont.length) {
+        html += `<section class="rail-wrap"><div class="sec-title" style="margin:0 4px">${UI.clock}<span>Continue watching</span></div><div class="rail noscroll">`;
+        cont.slice(0, 8).forEach(({ id, p }, k) => {
+            const ref = window.videoIndex[id];
+            const node = getNodeByPath(ref.path);
+            const vid = node && node._videos[ref.i]; if (!vid) return;
+            html += `
+            <article class="card" data-id="${esc(id)}" onclick="window.playById(this.dataset.id)" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">
+                <div class="th c${k % 6}" data-chat="${vid.chatId}" data-msg="${vid.messageId}">
+                    <img alt="" decoding="async"><div class="ph">${UI.film}</div>
+                    <span class="sticker">${esc(ref.path[ref.path.length - 1]).slice(0, 22)}</span>
+                    <span class="dur"></span><span class="orb-play">${UI.play}</span>
+                    <div class="pbar"><i style="width:${p.pct}%"></i></div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title" title="${esc(vid.title)}">${esc(vid.title)}</h3>
+                    <div class="chips"><span class="chip resume">${UI.clock}Resume at ${formatTime(p.time)}</span></div>
+                </div>
+            </article>`;
+        });
+        html += `</div></section>`;
+    }
+    box.innerHTML = html;
+    observeThumbs(box);
+}
+
+window.playById = (id) => {
+    const ref = window.videoIndex[id]; if (!ref) return;
+    window.navigateTo(ref.path);
+    window.openPlayer(ref.i);
+};
+
+function renderGrid(node) {
+    if (!node) return;
+    const container = $('grid-container');
+    window.currentPlaylist = node._videos;
+    const q = (window.filterText || '').toLowerCase();
+    const atRoot = window.currentPath.length === 1;
+    const pm = progressMap();
+    let html = ''; let colorIndex = 0; let shown = 0;
+
+    // --- folders / subjects
+    const folderEntries = Object.entries(node._subfolders);
+    let folderHtml = '';
+    folderEntries.forEach(([folderName, folderData]) => {
+        const ci = colorIndex++ % 6;
+        if (q && !folderName.toLowerCase().includes(q)) return;
+        shown++;
+        const nextPath = esc(JSON.stringify([...window.currentPath, folderName]));
+        const subCount = Object.keys(folderData._subfolders).length;
+        const ids = collectIds(folderData);
+        let done = 0; ids.forEach((id) => { if (pm[id] && pm[id].pct >= 97) done++; });
+        const fv = firstVideo(folderData);
+        const pbar = ids.length && done ? `<div class="pbar"><i style="width:${(done / ids.length) * 100}%"></i></div>` : '';
+        folderHtml += `
+        <article class="card folder-card" data-path="${nextPath}" onclick="window.navigateTo(JSON.parse(this.dataset.path))" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">
+            <div class="th is-folder c${ci}" ${fv ? `data-chat="${fv.chatId}" data-msg="${fv.messageId}"` : ''}>
+                <img alt="" decoding="async"><div class="ph">${UI.folder}</div>
+                <span class="sticker">${atRoot ? 'Subject' : 'Folder'}</span>
+                <span class="orb-play">${UI.arrow}</span>
+                ${pbar}
+            </div>
+            <div class="card-body">
+                <h3 class="card-title" title="${esc(folderName)}">${esc(folderName)}</h3>
+                <div class="chips">
+                    ${subCount ? `<span class="chip">${UI.folder}${subCount} folder${subCount > 1 ? 's' : ''}</span>` : ''}
+                    <span class="chip">${UI.film}${ids.length} lectures</span>
+                    ${done ? `<span class="chip done">${UI.check}${done} done</span>` : ''}
+                </div>
+            </div>
+        </article>`;
+    });
+    if (folderHtml) html += `<div class="sec-title">${UI.folder}<span>${atRoot ? 'My subjects' : 'Folders'}</span></div>` + folderHtml;
+
+    // --- videos
+    let videoHtml = ''; let vcount = 0;
+    node._videos.forEach((vid, i) => {
+        const ci = colorIndex++ % 6;
+        if (q && !vid.title.toLowerCase().includes(q)) return;
+        shown++; vcount++;
+        const p = pm[vid.id];
+        let pbar = '', chip = `<span class="chip">${UI.play}New</span>`;
+        if (p && p.time > 0) {
+            pbar = `<div class="pbar"><i style="width:${p.pct}%"></i></div>`;
+            chip = p.pct >= 97 ? `<span class="chip done">${UI.check}Watched</span>` : `<span class="chip resume">${UI.clock}Resume at ${formatTime(p.time)}</span>`;
+        }
+        videoHtml += `
+        <article class="card" data-i="${i}" onclick="window.openPlayer(Number(this.dataset.i))" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">
+            <div class="th c${ci}" data-chat="${vid.chatId}" data-msg="${vid.messageId}">
+                <img alt="" decoding="async"><div class="ph">${UI.film}</div>
+                <span class="sticker">Lecture ${i + 1}</span>
+                <span class="dur"></span><span class="orb-play">${UI.play}</span>
+                ${pbar}
+            </div>
+            <div class="card-body">
+                <h3 class="card-title" title="${esc(vid.title)}">${esc(vid.title)}</h3>
+                <div class="chips">${chip}</div>
+            </div>
+        </article>`;
+    });
+    if (videoHtml) html += `<div class="sec-title">${UI.film}<span>Lectures</span><span class="pill">${vcount}</span></div>` + videoHtml;
+
+    if (shown === 0) {
+        if (q) html = `<div class="empty"><div class="big-orb">${UI.book}</div><h3>Nothing found</h3><p>No lectures or folders match "${esc(window.filterText)}".</p></div>`;
+        else if (Object.keys(window.savedGroups).length === 0) { renderEmpty(); return; }
+        else html = `<div class="empty"><div class="big-orb">${UI.folder}</div><h3>This folder is empty</h3><p>There are no lectures in this folder yet.</p></div>`;
+    }
+    container.innerHTML = html;
+    observeThumbs(container);
+}
+
+function formatTime(seconds) {
+    if (!seconds || !isFinite(seconds)) return "0:00";
+    const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = Math.floor(seconds % 60);
+    return h > 0 ? `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}` : `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+// ===============================================================
+// VIDEO PLAYER
+// ===============================================================
+const player = $('main-player'); const overlay = $('player-overlay'); const wrap = $('player-wrap');
+const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+let speed = parseFloat(lsGet('tele_speed')) || 1;
+let hideTimer = null, flashTimer = null, tapTimer = null;
+let lastTap = 0, lastSave = 0, dragging = false;
+
+const svg = (inner, filled) => `<svg class="ic" viewBox="0 0 24 24"${filled ? ' style="fill:currentColor"' : ''}>${inner}</svg>`;
+const ICON = {
+    play: svg('<polygon points="6 3 20 12 6 21 6 3"/>', true),
+    pause: svg('<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>', true),
+    back: svg('<path d="M10 19l-7-7m0 0l7-7m-7 7h18"/>'),
+    prev: svg('<polygon points="19 20 9 12 19 4 19 20" style="fill:currentColor"/><line x1="5" y1="19" x2="5" y2="5"/>'),
+    next: svg('<polygon points="5 4 15 12 5 20 5 4" style="fill:currentColor"/><line x1="19" y1="5" x2="19" y2="19"/>'),
+    back10: svg('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/><text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">10</text>'),
+    fwd10: svg('<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"/><text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">10</text>'),
+    vol: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'),
+    volLow: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),
+    mute: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
+    fs: svg('<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>'),
+    fsExit: svg('<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>'),
+    pip: svg('<rect x="2" y="4" width="20" height="14" rx="2"/><rect x="12" y="11" width="8" height="5" style="fill:currentColor"/>')
+};
+
+function initPlayerUI() {
+    $('p-back').innerHTML = ICON.back; $('p-prev').innerHTML = ICON.prev; $('p-back10').innerHTML = ICON.back10;
+    $('p-play').innerHTML = ICON.play; $('p-fwd10').innerHTML = ICON.fwd10; $('p-next').innerHTML = ICON.next;
+    $('p-mute').innerHTML = ICON.vol; $('p-fs').innerHTML = ICON.fs; $('p-pip').innerHTML = ICON.pip;
+    if (!document.pictureInPictureEnabled) $('p-pip').style.display = 'none';
+    const vol = parseFloat(lsGet('tele_volume')); player.volume = isNaN(vol) ? 1 : vol;
+    $('p-volume').value = player.volume; setSpeed(speed, true);
+}
+
+function flash(text) {
+    const f = $('p-flash'); f.textContent = text; f.style.opacity = 1;
+    clearTimeout(flashTimer); flashTimer = setTimeout(() => { f.style.opacity = 0; }, 650);
+}
+function showControls() {
+    wrap.classList.remove('controls-hidden');
+    clearTimeout(hideTimer);
+    const menuOpen = !$('p-speed-menu').classList.contains('hidden');
+    if (!player.paused && !menuOpen && !dragging) hideTimer = setTimeout(() => wrap.classList.add('controls-hidden'), 3000);
+}
+function togglePlay() { if (player.paused) { player.play().catch(() => {}); flash('▶'); } else { player.pause(); flash('⏸'); } }
+function skip(sec) { if (!isFinite(player.duration)) return; player.currentTime = Math.max(0, Math.min(player.duration, player.currentTime + sec)); flash(sec > 0 ? `+${sec}s` : `${sec}s`); }
+function setVolume(v) { v = Math.min(1, Math.max(0, Math.round(v * 100) / 100)); player.volume = v; player.muted = v === 0; lsSet('tele_volume', v); flash(`🔊 ${Math.round(v * 100)}%`); }
+function setSpeed(v, silent) {
+    v = Math.min(4, Math.max(0.25, Math.round(v * 100) / 100)); speed = v; player.defaultPlaybackRate = v; player.playbackRate = v;
+    lsSet('tele_speed', v);
+    $('p-speed-label').textContent = `${v}x`;
+    $('p-speed-list').innerHTML = SPEEDS.map((s) => `<button data-s="${s}" class="sp-item ${Math.abs(s - speed) < 0.001 ? 'active' : ''}">${s === 1 ? 'Normal' : s + 'x'}</button>`).join('');
+    if (!silent) flash(`${v}x`);
+}
+function stepSpeed(dir) {
+    const next = dir > 0 ? SPEEDS.find((s) => s > speed + 0.001) : [...SPEEDS].reverse().find((s) => s < speed - 0.001);
+    if (next !== undefined) setSpeed(next);
+}
+function toggleSpeedMenu(force) {
+    const menu = $('p-speed-menu'); const open = force !== undefined ? force : menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', !open); showControls();
+}
+function toggleFullscreen() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+    else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => {});
+    else if (wrap.webkitRequestFullscreen) wrap.webkitRequestFullscreen();
+    else if (player.webkitEnterFullscreen) player.webkitEnterFullscreen();
+}
+async function togglePip() { try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else await player.requestPictureInPicture(); } catch (e) {} }
+
+function updateProgress() {
+    const d = player.duration, t = player.currentTime;
+    $('p-time').textContent = `${formatTime(t)} / ${formatTime(isFinite(d) ? d : 0)}`;
+    if (dragging) return;
+    const pct = isFinite(d) && d > 0 ? (t / d) * 100 : 0;
+    $('p-progress').style.width = pct + '%'; $('p-thumb').style.left = pct + '%';
+}
+function updateBuffer() {
+    const d = player.duration; if (!isFinite(d) || !d) return;
+    const b = player.buffered; let end = 0;
+    for (let i = 0; i < b.length; i++) { if (b.start(i) <= player.currentTime + 0.5 && b.end(i) >= end) end = b.end(i); }
+    $('p-buffer').style.width = (end / d) * 100 + '%';
+}
+function saveProgress() {
+    if (!window.activeVideoData || !player.duration || !isFinite(player.duration)) return;
+    lsSet(`vid_${window.activeVideoData.id}`, JSON.stringify({ time: player.currentTime, duration: player.duration, ts: Date.now() }));
+}
+
+window.openPlayer = (index) => {
+    const vid = window.currentPlaylist[index]; if (!vid) return;
+    if (window.activeVideoData) saveProgress();
+    window.currentIndex = index; window.activeVideoData = { id: vid.id, vid };
+    $('player-title').innerText = vid.title;
+    $('p-error').style.display = 'none'; $('p-spinner').style.display = 'flex';
+    $('p-buffer').style.width = '0'; $('p-progress').style.width = '0'; $('p-thumb').style.left = '0';
+    const n = window.currentPlaylist.length;
+    $('p-prev').disabled = window.currentIndex <= 0; $('p-next').disabled = window.currentIndex >= n - 1;
+    $('p-counter').textContent = n > 1 ? `${window.currentIndex + 1} / ${n}` : '';
+
+    player.src = `${SERVER_URL}/stream/${vid.chatId}/${vid.messageId}`;
+    player.defaultPlaybackRate = speed; player.playbackRate = speed;
+    overlay.classList.remove('hidden');
+    showControls(); player.play().catch(() => {});
+};
+window.retryPlayer = () => { if (window.currentIndex >= 0) window.openPlayer(window.currentIndex); };
+window.closePlayer = () => {
+    saveProgress(); window.activeVideoData = null; clearTimeout(hideTimer); toggleSpeedMenu(false);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
+    player.pause(); player.removeAttribute('src'); player.load();
+    overlay.classList.add('hidden');
+    refreshView();
+};
+
+player.addEventListener('loadedmetadata', () => {
+    if (window.activeVideoData) {
+        let saved = null; try { saved = JSON.parse(lsGet(`vid_${window.activeVideoData.id}`) || 'null'); } catch (e) {}
+        if (saved && saved.time > 0 && saved.time < player.duration - 5) player.currentTime = saved.time;
+    }
+    player.playbackRate = speed; updateProgress();
+});
+player.addEventListener('durationchange', updateProgress);
+player.addEventListener('timeupdate', () => { updateProgress(); if (Date.now() - lastSave > 3000) { lastSave = Date.now(); saveProgress(); } });
+player.addEventListener('progress', updateBuffer);
+player.addEventListener('play', () => { $('p-play').innerHTML = ICON.pause; showControls(); });
+player.addEventListener('pause', () => { $('p-play').innerHTML = ICON.play; saveProgress(); showControls(); });
+player.addEventListener('waiting', () => { $('p-spinner').style.display = 'flex'; });
+player.addEventListener('seeking', () => { $('p-spinner').style.display = 'flex'; });
+['playing', 'canplay', 'seeked'].forEach((ev) => player.addEventListener(ev, () => { $('p-spinner').style.display = 'none'; $('p-error').style.display = 'none'; updateBuffer(); }));
+player.addEventListener('ratechange', () => { $('p-speed-label').textContent = `${Math.round(player.playbackRate * 100) / 100}x`; });
+player.addEventListener('volumechange', () => { $('p-volume').value = player.muted ? 0 : player.volume; $('p-mute').innerHTML = (player.muted || player.volume === 0) ? ICON.mute : (player.volume < 0.5 ? ICON.volLow : ICON.vol); });
+player.addEventListener('ended', () => { saveProgress(); if (window.currentIndex < window.currentPlaylist.length - 1) window.openPlayer(window.currentIndex + 1); else { $('p-play').innerHTML = ICON.play; showControls(); } });
+player.addEventListener('error', () => { if (!player.getAttribute('src')) return; $('p-spinner').style.display = 'none'; $('p-error').style.display = 'flex'; });
+
+$('p-play').addEventListener('click', togglePlay);
+$('p-back10').addEventListener('click', () => skip(-10));
+$('p-fwd10').addEventListener('click', () => skip(10));
+$('p-prev').addEventListener('click', () => { if (window.currentIndex > 0) window.openPlayer(window.currentIndex - 1); });
+$('p-next').addEventListener('click', () => { if (window.currentIndex < window.currentPlaylist.length - 1) window.openPlayer(window.currentIndex + 1); });
+$('p-mute').addEventListener('click', () => { player.muted = !player.muted; });
+$('p-fs').addEventListener('click', toggleFullscreen);
+$('p-pip').addEventListener('click', togglePip);
+$('p-volume').addEventListener('input', (e) => { const v = parseFloat(e.target.value); player.volume = v; player.muted = v === 0; lsSet('tele_volume', v); });
+$('p-speed-btn').addEventListener('click', () => toggleSpeedMenu());
+$('p-speed-list').addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b) setSpeed(parseFloat(b.dataset.s)); });
+document.addEventListener('click', (e) => { if (!e.target.closest('#p-speed-wrap')) toggleSpeedMenu(false); });
+wrap.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) b.blur(); });
+wrap.addEventListener('mousemove', showControls); wrap.addEventListener('touchstart', showControls, { passive: true });
+document.addEventListener('fullscreenchange', () => { $('p-fs').innerHTML = document.fullscreenElement ? ICON.fsExit : ICON.fs; });
+
+$('p-tap').addEventListener('click', (e) => {
+    const r = $('p-tap').getBoundingClientRect(); const x = (e.clientX - r.left) / r.width; const now = Date.now();
+    if (now - lastTap < 300) { clearTimeout(tapTimer); lastTap = 0; if (x < 0.33) skip(-10); else if (x > 0.67) skip(10); else toggleFullscreen(); }
+    else { lastTap = now; tapTimer = setTimeout(() => { toggleSpeedMenu(false); if (wrap.classList.contains('controls-hidden')) showControls(); else togglePlay(); }, 280); }
+});
+
+const seekEl = $('p-seek');
+const ratioFrom = (e) => { const r = seekEl.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+function scrub(e) { const r = ratioFrom(e); $('p-progress').style.width = r * 100 + '%'; $('p-thumb').style.left = r * 100 + '%'; $('p-time').textContent = `${formatTime(r * player.duration)} / ${formatTime(player.duration)}`; }
+seekEl.addEventListener('pointerdown', (e) => { if (!isFinite(player.duration)) return; dragging = true; seekEl.setPointerCapture(e.pointerId); scrub(e); });
+seekEl.addEventListener('pointermove', (e) => { const r = ratioFrom(e); const tip = $('p-tooltip'); tip.style.display = 'block'; tip.style.left = r * seekEl.getBoundingClientRect().width + 'px'; tip.textContent = formatTime(r * (player.duration || 0)); if (dragging) scrub(e); });
+seekEl.addEventListener('pointerleave', () => { if (!dragging) $('p-tooltip').style.display = 'none'; });
+seekEl.addEventListener('pointerup', (e) => { if (!dragging) return; dragging = false; player.currentTime = ratioFrom(e) * player.duration; $('p-tooltip').style.display = 'none'; updateProgress(); });
+seekEl.addEventListener('pointercancel', () => { dragging = false; });
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('sb-open') && overlay.classList.contains('hidden')) { window.closeSidebar(); return; }
+    if (overlay.classList.contains('hidden') || !$('custom-modal').classList.contains('hidden') || (e.target.tagName === 'INPUT' && e.target.type === 'text') || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key; let handled = true;
+    switch (k) {
+        case ' ': case 'k': case 'K': togglePlay(); break;
+        case 'ArrowLeft': skip(-5); break; case 'ArrowRight': skip(5); break;
+        case 'j': case 'J': skip(-10); break; case 'l': case 'L': skip(10); break;
+        case 'ArrowUp': setVolume((player.muted ? 0 : player.volume) + 0.05); break; case 'ArrowDown': setVolume((player.muted ? 0 : player.volume) - 0.05); break;
+        case 'm': case 'M': player.muted = !player.muted; flash(player.muted ? '🔇' : '🔊'); break;
+        case 'f': case 'F': toggleFullscreen(); break;
+        case '<': case ',': stepSpeed(-1); break; case '>': case '.': stepSpeed(1); break;
+        case 'n': case 'N': if (window.currentIndex < window.currentPlaylist.length - 1) window.openPlayer(window.currentIndex + 1); break;
+        case 'p': case 'P': if (window.currentIndex > 0) window.openPlayer(window.currentIndex - 1); break;
+        case 'Home': player.currentTime = 0; break; case 'End': if (isFinite(player.duration)) player.currentTime = player.duration - 0.1; break;
+        case 'Escape': if (!document.fullscreenElement) window.closePlayer(); break;
+        default: if (/^[0-9]$/.test(k) && isFinite(player.duration)) player.currentTime = (player.duration * Number(k)) / 10; else handled = false;
+    }
+    if (handled) { e.preventDefault(); showControls(); }
+});
+
+window.addEventListener('beforeunload', saveProgress);
+
+// ---------------------------------------------------------------
+// INIT
+// ---------------------------------------------------------------
+(function initUI() {
+    if (lsGet('tele_sb') === '1') document.body.classList.add('sb-collapsed');
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    $('profile-img').src = lsGet('tele_profile_pic') || defaultAvatar();
+    $('search-input').addEventListener('input', (e) => {
+        window.filterText = e.target.value.trim();
+        const node = getNodeByPath(window.currentPath);
+        if (node) { renderHome(); renderGrid(node); }
+    });
+    window.addEventListener('resize', () => { if (!isMobile()) window.closeSidebar(); });
+    window.checkTelegramStatus(true);
+})();
+initPlayerUI();
+
+</script>
+</body>
+</html>
